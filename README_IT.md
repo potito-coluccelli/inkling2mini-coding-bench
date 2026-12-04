@@ -6,7 +6,7 @@ Questo repository contiene una piccola suite di test di programmazione per LLM c
 
 Ogni risposta del modello viene **eseguita e verificata con test automatici che il modello non vede**. Se fallisce, riceve l'errore (traceback, output del compilatore o dei test) e ha un secondo tentativo.
 
-Il racconto completo e i commenti sui risultati sono nell'articolo sul blog; il resoconto tecnico è in [REPORT_IT.md](REPORT_IT.md).
+Il racconto completo e i commenti sui risultati sono nell'[articolo sul blog](https://entangledev.com/it/blog/inkling-2-mini-local-coding/); il resoconto tecnico è in [REPORT_IT.md](REPORT_IT.md).
 
 ## Cosa misura
 
@@ -141,11 +141,12 @@ Se lo rifai, mi farebbe piacere sapere come va sul tuo hardware.
 
 ## Come sono fatti i test
 
-- **I test nascosti sono verificati.** Per i test 1–4 esiste una soluzione di riferimento scritta a mano che li supera tutti, così un fallimento è colpa del modello e non del test. Puoi controllarlo tu:
+- **I test nascosti sono verificati.** Per i test 1–4 esiste una soluzione di riferimento che li supera tutti, così un fallimento è colpa del modello e non del test. Puoi controllarlo tu:
   ```bash
   python3 harness/run_t1.py --validate
   python3 harness/run_t3.py ref --reference suites/t3_reference.md
   ```
+- **Scritti con l'aiuto di un LLM.** Problemi, test e soluzioni di riferimento sono stati preparati con l'aiuto di un LLM, poi verificati uno per uno. Esercizi scritti da un modello possono somigliare a quelli su cui i modelli si addestrano, quindi potrebbero essere un po' più facili del previsto.
 - **Un solo campione per problema.** Con temperatura 1.0, differenze di 1–2 problemi tra due run non sono significative. Per numeri più solidi, ripeti i run con `RESULTS_DIR` diversi.
 - **La correttezza delle spiegazioni** nel test 2 è stimata cercando parole chiave nel testo (campo `expl_kw`). È un controllo grossolano: io l'ho verificata a mano.
 - **Il codice generato viene eseguito sulla tua macchina** (in file temporanei, con un timeout). Sono programmi brevi che leggono stdin e scrivono stdout, ma resta codice scritto da un modello: se ti preoccupa, lancia l'harness in un container o in una VM.

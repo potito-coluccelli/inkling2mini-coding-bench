@@ -6,7 +6,7 @@ This repository contains a small suite of programming tests for locally hosted L
 
 Every answer from the model is **executed and checked against automated tests the model never sees**. If it fails, the model gets the actual error (traceback, compiler output or test output) and a second attempt.
 
-The full story and my comments on the results are in the blog post; the technical write-up is in [REPORT.md](REPORT.md).
+The full story and my comments on the results are in the [blog post](https://entangledev.com/blog/inkling-2-mini-local-coding/); the technical write-up is in [REPORT.md](REPORT.md).
 
 ## What it measures
 
@@ -141,11 +141,12 @@ If you run it, I'd love to hear how it goes on your hardware.
 
 ## How the tests are built
 
-- **The hidden tests are verified.** Tests 1–4 come with a hand-written reference solution that passes all of them, so a failure is the model's fault, not the test's. You can check it yourself:
+- **The hidden tests are verified.** Tests 1–4 come with a reference solution that passes all of them, so a failure is the model's fault, not the test's. You can check it yourself:
   ```bash
   python3 harness/run_t1.py --validate
   python3 harness/run_t3.py ref --reference suites/t3_reference.md
   ```
+- **Written with the help of an LLM.** Problems, tests and reference solutions were prepared with an LLM's help, then checked one by one. Exercises written by a model may resemble the ones models are trained on, so they could be a little easier than expected.
 - **One sample per problem.** At temperature 1.0, a difference of 1–2 problems between two runs is not significant. For more solid numbers, repeat the runs with different `RESULTS_DIR`s.
 - **Explanation correctness** in test 2 is estimated by looking for keywords in the text (the `expl_kw` field). It's a rough check: I verified it by hand.
 - **The generated code runs on your machine** (in temporary files, with a timeout). These are short programs reading stdin and writing stdout, but it's still model-written code: if that worries you, run the harness in a container or a VM.
