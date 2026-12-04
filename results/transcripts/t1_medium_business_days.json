@@ -1,0 +1,20 @@
+{
+  "id": "business_days",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport datetime\n\n\ndef business_days(start: datetime.date, end: datetime.date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    total = (end - start).days\n    if total <= 0:\n        return 0\n    weeks, rem = divmod(total, 7)\n    count = weeks * 5\n    start_wd = start.weekday()\n    for i in range(rem):\n        if (start_wd + i) % 7 < 5:\n            count += 1\n    return count\n```",
+      "reasoning": "We need to count weekdays (Mon-Fri) in [start, end), O(1), and if end < start, return negative of business_days(end, start). Handle thousands of years — no day-by-day loop.\n\nStandard trick: count business days in [start, end) = total days minus weekend days. Use weekday counts via divmod on 7-day cycles.\n\nLet days = (end - start).days. Number of weeks = days // 7, remainder = days % 7. Missing weekdays: each full week contributes 2 weekend days. Remainder: count weekend days among first `remainder` days starting from start.weekday().\n\nSo business days = days - (weeks*2 + weekend_days_in_remainder).\n\nCompute weekend_days_in_remainder: loop over at most 6 days — O(1) technically (bounded constant), that's fine. Or formula. Simple loop over remainder (max 6) is O(1).\n\nAlternative formula: count weekdays in remainder by checking each of 1..remainder. 6 iterations max — fine.\n\nThen if end < start: return -business_days(end, start).\n\nLet me write:\n\n```python\nimport datetime\n\ndef business_days(start, end):\n    if end < start:\n        return -business_days(end, start)\n    total = (end - start).days\n    if total <= 0:\n        return 0\n    weeks, rem = divmod(total, 7)\n    weekdays = weeks * 5\n    # count weekdays in remaining rem days starting at start\n    for i in range(rem):\n        if (start.weekday() + i) % 7 < 5:\n            weekdays += 1\n    return weekdays\n```\n\nThat's clean. weekday(): Monday=0..Sunday=6. Weekdays are 0..4, i.e., <5. Weekend days = 5,6.\n\nRecursive call for end<start is fine (no infinite recursion since swap makes start<end).\n\nThe user says \"imports included\" — use `from datetime import date`? Annotation uses datetime.date. I'll `import datetime` and use `datetime.date` in annotations.\n\nReturn negative of business_days(end, start) — exactly as requested.\n\nThat's it.",
+      "finish_reason": "stop",
+      "prompt_tokens": 89,
+      "gen_tokens": 694,
+      "prompt_tps": 112.14011214011214,
+      "gen_tps": 16.522235388353714,
+      "wall_s": 42.8,
+      "code": "import datetime\n\n\ndef business_days(start: datetime.date, end: datetime.date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    total = (end - start).days\n    if total <= 0:\n        return 0\n    weeks, rem = divmod(total, 7)\n    count = weeks * 5\n    start_wd = start.weekday()\n    for i in range(rem):\n        if (start_wd + i) % 7 < 5:\n            count += 1\n    return count\n",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "parse_duration",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str) or not s:\n        raise ValueError(\"empty string\")\n    m = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if m is None:\n        raise ValueError(\"invalid duration format\")\n    h, mi, sec = m.groups()\n    if h is None and mi is None and sec is None:\n        raise ValueError(\"no units found\")\n    total = 0\n    if h is not None:\n        total += int(h) * 3600\n    if mi is not None:\n        total += int(mi) * 60\n    if sec is not None:\n        total += int(sec)\n    return total\n```",
+      "reasoning": "We need answer with single python code block only. Need produce complete solution. Let's reason.\n\nFunction parse_duration(s): str -> int. Requirements:\n- strings like '1h30m15s', '45m', '2h', '10s'.\n- Units h,m,s; each may appear at most once; must appear in order h,m,s; numbers non-negative integers one or more digits.\n- Raise ValueError for anything else: empty string, unknown unit, wrong order, repeated unit, missing number, whitespace.\n\nSo validate regex or manual. Need be careful order: can have subsets? Examples: '45m', '2h', '10s' — so only m, only h, only s, also order h before m before s. Does order require e.g. '30m1s' okay. '1s30m' wrong order. '1h1h' repeated. 'h' missing number. '1 .5h' not allowed.\n\nImplement with regex: ^(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?$ and ensure at least one group matched and s nonempty. That handles: unknown unit fails; wrong order? Let's check '30m1h': regex would match first group? [0-9]+h — '30m...' first group can't match because requires digits then h; '30m1h' — optional group (?:([0-9]+)h)? tries to match '30m1h'? digits '30' then expects 'h' but sees 'm', fail, group skipped. Then m group matches '30m', then s group expects digits then s on '1h' fail, skipped. Then $ requires end but '1h' remains -> fail. Good. '1h30m1h' -> first matches 1h, m matches 30m, s group on '1h': digits '1' then expects 's' sees 'h', fail; skipped; $ fails. Good. '10s' fine. '0h0m0s' fine. Empty fails due to $. Numbers with leading zeros? '01h' — regex [0-9]+ allows; non-negative integers, leading zeros presumably okay? Problem doesn't forbid. Fine.\n\nCompute total = h*3600 + m*60 + s.\n\nWhitespace: regex won't match.\n\nReturn int.\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 111,
+      "gen_tokens": 810,
+      "prompt_tps": 124.23917496233649,
+      "gen_tps": 16.259840368966934,
+      "wall_s": 50.7,
+      "code": "import re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str) or not s:\n        raise ValueError(\"empty string\")\n    m = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if m is None:\n        raise ValueError(\"invalid duration format\")\n    h, mi, sec = m.groups()\n    if h is None and mi is None and sec is None:\n        raise ValueError(\"no units found\")\n    total = 0\n    if h is not None:\n        total += int(h) * 3600\n    if mi is not None:\n        total += int(mi) * 60\n    if sec is not None:\n        total += int(sec)\n    return total\n",
+      "error": null
+    }
+  ]
+}

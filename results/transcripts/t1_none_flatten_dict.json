@@ -1,0 +1,20 @@
+{
+  "id": "flatten_dict",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef flatten(obj: dict) -> dict:\n    out = {}\n\n    def _recurse(prefix, value):\n        if isinstance(value, dict):\n            if not value:\n                out[prefix] = {}\n                return\n            for k, v in value.items():\n                _recurse(f\"{prefix}.{k}\", v)\n        elif isinstance(value, list):\n            if not value:\n                out[prefix] = []\n                return\n            for i, v in enumerate(value):\n                _recurse(f\"{prefix}.{i}\", v)\n        else:\n            out[prefix] = value\n\n    for k, v in obj.items():\n        _recurse(str(k), v)\n\n    return out\n```",
+      "reasoning": "We need answer with code block only. Need write flatten function. Consider nested lists and dicts, dotted keys. Empty dicts and empty lists kept as leaf values: e.g. {'a': {}} -> {'a': {}}? Values can be dict? It says single dict with dotted keys; empty dicts kept as leaf values — so value would be {}. Similarly empty list -> []? Probably {'a': []} -> {'a': []}. Need implement recursive.\n\nAssume obj dict at top. Use helper _flatten(prefix, value, out). If dict: if empty: out[prefix] = {}; else for k,v: _flatten(f\"{prefix}.{k}\", v, out). If list: if empty: out[prefix] = []; else for i,v: _flatten(f\"{prefix}.{i}\", v, out). Else out[prefix] = value.\n\nTop: return flattened. Edge: non-container keys? Keys in dicts could be non-strings? Convert with str? Use f\"{prefix}.{k}\".\n\nCode only. Ensure no extra explanation.",
+      "finish_reason": "stop",
+      "prompt_tokens": 142,
+      "gen_tokens": 477,
+      "prompt_tps": 132.96340790832642,
+      "gen_tps": 16.195714457441355,
+      "wall_s": 30.5,
+      "code": "def flatten(obj: dict) -> dict:\n    out = {}\n\n    def _recurse(prefix, value):\n        if isinstance(value, dict):\n            if not value:\n                out[prefix] = {}\n                return\n            for k, v in value.items():\n                _recurse(f\"{prefix}.{k}\", v)\n        elif isinstance(value, list):\n            if not value:\n                out[prefix] = []\n                return\n            for i, v in enumerate(value):\n                _recurse(f\"{prefix}.{i}\", v)\n        else:\n            out[prefix] = value\n\n    for k, v in obj.items():\n        _recurse(str(k), v)\n\n    return out\n",
+      "error": null
+    }
+  ]
+}

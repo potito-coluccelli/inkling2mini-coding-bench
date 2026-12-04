@@ -1,0 +1,20 @@
+{
+  "id": "word_wrap",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = []\n    for word in words:\n        candidate = ' '.join(current + [word]) if current else word\n        if current and len(candidate) > width:\n            lines.append(' '.join(current))\n            current = [word]\n        else:\n            current.append(word)\n    if current:\n        lines.append(' '.join(current))\n    return lines\n```",
+      "reasoning": "We need answer with single python code block only. Need craft solution.\n\nRequirements: greedy word wrapping. Words separated by any whitespace. Lines contain words joined by single spaces and must not exceed width characters, except a word longer than width goes on its own line unbroken. Empty/whitespace-only text returns [].\n\nImplementation: import re? Words separated by any whitespace; can use text.split() which splits on any whitespace and removes empties. Then greedy:\n\ndef word_wrap(text, width):\n    words = text.split()\n    lines = []\n    current = []\n    for word in words:\n        if not current:\n            current = [word]  # even if word longer than width, it goes own line unbroken\n        else:\n            candidate = ' '.join(current + [word])\n            if len(candidate) <= width:\n                current.append(word)\n            else:\n                lines.append(' '.join(current))\n                current = [word]\n    if current:\n        lines.append(' '.join(current))\n    return lines\n\nWait: issue with word longer than width: if current empty and word long, current=[word], line is word on own line, fine. But what if current has words and word is long such that candidate > width, then line current appended, current=[word], then next word candidate = word + ' ' + next > width, line appended. That's correct: long word on own line unbroken, but if next word fits? \"longword\" + \" \" + \"a\" exceeds, so no. If next word empty? no.\n\nBut subtle: greedy wrapping where word longer than width goes on its own line unbroken — my approach: when current contains words and candidate exceeds, we flush current and start new line with word. If word is long, it goes on its own line. Good.\n\nEdge: width could be 0 or negative? Not specified. Assume positive. Could still work: candidate length > width always, each word on own line. Fine.\n\nEmpty text -> split returns [] -> returns []. Good.\n\nNeed only code block. Include imports? No imports needed.\n\nEnsure exactly one python code block and no other text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 79,
+      "gen_tokens": 658,
+      "prompt_tps": 106.95288522330814,
+      "gen_tps": 16.84183629027615,
+      "wall_s": 39.8,
+      "code": "def word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = []\n    for word in words:\n        candidate = ' '.join(current + [word]) if current else word\n        if current and len(candidate) > width:\n            lines.append(' '.join(current))\n            current = [word]\n        else:\n            current.append(word)\n    if current:\n        lines.append(' '.join(current))\n    return lines\n",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "lru_cache",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        value = self.cache.pop(key)\n        self.cache[key] = value  # mark as most recently used\n        return value\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.pop(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```",
+      "reasoning": "We need answer with a single python code block implementing LRUCache using OrderedDict. Need ensure capacity maybe 0? __init__(capacity). get returns -1 if missing. put updates or inserts. Evict least recently used when over capacity. OrderedDict: move_to_end(key) for get; put: if key exists, update value, move_to_end; else set, move_to_end, if len > capacity: popitem(last=False). Capacity 0: then every put evicts immediately; get returns -1. Fine.\n\nNeed code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 101,
+      "gen_tokens": 324,
+      "prompt_tps": 118.95816206106205,
+      "gen_tps": 15.92904817279516,
+      "wall_s": 21.2,
+      "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        value = self.cache.pop(key)\n        self.cache[key] = value  # mark as most recently used\n        return value\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.pop(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n",
+      "error": null
+    }
+  ]
+}

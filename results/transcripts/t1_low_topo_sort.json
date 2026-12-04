@@ -1,0 +1,20 @@
+{
+  "id": "topo_sort",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom heapq import heappop, heappush\n\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    for targets in graph.values():\n        nodes.update(targets)\n\n    indegree = {node: 0 for node in nodes}\n    adjacency = {node: [] for node in nodes}\n\n    for u, targets in graph.items():\n        for v in targets:\n            indegree[v] += 1\n            adjacency[u].append(v)\n\n    available = [node for node in nodes if indegree[node] == 0]\n    import heapq\n    heapq.heapify(available)\n\n    order = []\n    while available:\n        u = heappop(available)\n        order.append(u)\n        for v in adjacency[u]:\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                heappush(available, v)\n\n    if len(order) != len(nodes):\n        raise ValueError(\"cycle detected\")\n\n    return order\n```",
+      "reasoning": "We need answer with single python code block. Need solve. Requirements: topo_sort graph dict[str,list[str]] where graph[u] lists nodes that u must come BEFORE (edges u->v). Nodes may appear only as targets. Return topological order; when several nodes are available, always pick lexicographically smallest one (deterministic). Raise ValueError if cycle.\n\nInterpretation: edges u->v meaning u before v. Need order list such that for every edge u->v, u appears before v. Vertices = keys + targets. In-degree for Kahn: count number of predecessors. Available nodes are those with no incoming edges (in-degree 0). Choose lexicographically smallest among available. Each time pop smallest, output, decrement successors' in-degree. If output length < n -> cycle raise ValueError.\n\nNeed consider self-loops: graph[u] includes u; in-degree of u at least 1, no available, cycle -> ValueError. Good.\n\nUse heapq. lexicographic smallest available. Ensure nodes only as targets included. Multiple identical edges? list may contain duplicates? Could decrement multiple times. Better handle duplicates: if duplicates, in-degree counts each duplicate, decrement once per pop edge occurrence? Simplest: build adjacency and indegree with counts. If duplicates in graph[u], then when u popped, for each v in graph[u], decrement. That works. If graph[u] has duplicate v, initial indegree increments twice; after pop, decrement twice. Fine. Alternatively unique. Keep counts robust.\n\nAlso keys with empty lists. Fine.\n\nNeed only code block, no explanation. Include typing maybe. Code block exactly one. No extra text.\n\nNeed ensure imports. Use from heapq import heappop, heappush.\n\nFinal answer only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 93,
+      "gen_tokens": 697,
+      "prompt_tps": 108.73937160335619,
+      "gen_tps": 16.544987711424323,
+      "wall_s": 43.0,
+      "code": "from heapq import heappop, heappush\n\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    for targets in graph.values():\n        nodes.update(targets)\n\n    indegree = {node: 0 for node in nodes}\n    adjacency = {node: [] for node in nodes}\n\n    for u, targets in graph.items():\n        for v in targets:\n            indegree[v] += 1\n            adjacency[u].append(v)\n\n    available = [node for node in nodes if indegree[node] == 0]\n    import heapq\n    heapq.heapify(available)\n\n    order = []\n    while available:\n        u = heappop(available)\n        order.append(u)\n        for v in adjacency[u]:\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                heappush(available, v)\n\n    if len(order) != len(nodes):\n        raise ValueError(\"cycle detected\")\n\n    return order\n",
+      "error": null
+    }
+  ]
+}

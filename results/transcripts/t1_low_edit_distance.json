@@ -1,0 +1,20 @@
+{
+  "id": "edit_distance",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef edit_distance(a: str, b: str) -> int:\n    if a == b:\n        return 0\n    if not a:\n        return len(b)\n    if not b:\n        return len(a)\n\n    n = len(b)\n    prev = list(range(n + 1))\n    for i, ca in enumerate(a, 1):\n        curr = [0] * (n + 1)\n        curr[0] = i\n        for j, cb in enumerate(b, 1):\n            cost = 0 if ca == cb else 1\n            cur = prev[j] + 1  # deletion\n            if curr[j - 1] + 1 < cur:\n                cur = curr[j - 1] + 1  # insertion\n            if prev[j - 1] + cost < cur:\n                cur = prev[j - 1] + cost  # substitution/match\n            curr[j] = cur\n        prev = curr\n    return prev[n]\n```",
+      "reasoning": "We need answer code block only. Need provide Python function edit_distance. Standard Levenshtein O(len a*len b) memory can optimize to O(min). 1000*1000 = 1e6 operations, under 2 sec in Python likely okay. Use list rows. Ensure function defined. Maybe optimize with early? Keep simple. Use standard DP with two rows.\n\nNeed reply with single python code block no extra text. Include import? no imports needed. Code block.\n\nImplementation:\ndef edit_distance(a,b):\n    if a == b: return 0\n    if not a: return len(b)\n    if not b: return len(a)\n    if len(a) < len(b): swap so a longer? Let's make m=len(a), n=len(b). Standard with b as columns length n+1. If len(a)>len(b), swap? We want smaller inner row. Let x,y = (a,b) if len(a)>=len(b) else (b,a)? Actually DP over rows of one, columns of other; choose row count = max(len), column = min? Standard dp columns of y length n+1 where y is b. If len(b) small, memory small. But total operations still max*min = 1e6. Time fine. Simpler:\nprev=list(range(n+1)); for i,ca in enumerate(a,1): curr=[i]*(n+1); for j,cb in enumerate(b,1): cost=0 if ca==cb else 1; curr[j]=min(prev[j]+1, curr[j-1]+1, prev[j-1]+cost); prev=curr; return prev[n].\n1000*1000 operations with inner min generator ~ 1e6* constants, okay under 2s. Could optimize by using if equal. Fine.\n\nNeed complete solution imports included. No tests.",
+      "finish_reason": "stop",
+      "prompt_tokens": 54,
+      "gen_tokens": 723,
+      "prompt_tps": 85.66492639955074,
+      "gen_tps": 16.792849111761782,
+      "wall_s": 43.7,
+      "code": "def edit_distance(a: str, b: str) -> int:\n    if a == b:\n        return 0\n    if not a:\n        return len(b)\n    if not b:\n        return len(a)\n\n    n = len(b)\n    prev = list(range(n + 1))\n    for i, ca in enumerate(a, 1):\n        curr = [0] * (n + 1)\n        curr[0] = i\n        for j, cb in enumerate(b, 1):\n            cost = 0 if ca == cb else 1\n            cur = prev[j] + 1  # deletion\n            if curr[j - 1] + 1 < cur:\n                cur = curr[j - 1] + 1  # insertion\n            if prev[j - 1] + cost < cur:\n                cur = prev[j - 1] + cost  # substitution/match\n            curr[j] = cur\n        prev = curr\n    return prev[n]\n",
+      "error": null
+    }
+  ]
+}

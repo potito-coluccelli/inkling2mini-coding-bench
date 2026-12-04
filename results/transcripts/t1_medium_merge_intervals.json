@@ -1,0 +1,20 @@
+{
+  "id": "merge_intervals",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted((list(iv) for iv in intervals), key=lambda iv: (iv[0], iv[1]))\n\n    merged = []\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n```",
+      "reasoning": "The user wants a merge_intervals function. Straightforward. Need to ensure no mutation of input. Output sorted by start.\n\nApproach: copy list, sort by start, then iterate merging if current start <= last merged end (touching merges, inclusive). Return list of [s,e].\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 147,
+      "gen_tokens": 237,
+      "prompt_tps": 82.63654424090745,
+      "gen_tps": 17.126479998194462,
+      "wall_s": 15.7,
+      "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted((list(iv) for iv in intervals), key=lambda iv: (iv[0], iv[1]))\n\n    merged = []\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n",
+      "error": null
+    }
+  ]
+}

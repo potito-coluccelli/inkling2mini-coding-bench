@@ -1,0 +1,20 @@
+{
+  "id": "eval_rpn",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef eval_rpn(tokens: list[str]) -> int:\n    operators = {'+', '-', '*', '/'}\n    stack: list[int] = []\n\n    for token in tokens:\n        if token in operators:\n            if len(stack) < 2:\n                raise ValueError(\"Malformed expression: not enough operands\")\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                result = a + b\n            elif token == '-':\n                result = a - b\n            elif token == '*':\n                result = a * b\n            else:  # '/'\n                if b == 0:\n                    raise ValueError(\"Division by zero\")\n                q = abs(a) // abs(b)\n                if (a < 0) != (b < 0):\n                    q = -q\n                result = q\n            stack.append(result)\n        else:\n            try:\n                stack.append(int(token))\n            except ValueError:\n                raise ValueError(f\"Unknown token: {token!r}\")\n\n    if len(stack) != 1:\n        raise ValueError(\"Malformed expression: leftover operands or empty expression\")\n    return stack[0]\n```",
+      "reasoning": "We need to write eval_rpn. Tokens list of strings. Operators + - * /. Integer operands possibly negative e.g. '-3'. Malformed: not enough operands, leftover operands, unknown token. Raise ValueError.\n\nDivision truncates toward zero. Also division by zero — not specified; maybe raise ValueError too? Expression malformed... division by zero could be considered error. Spec says raise ValueError if malformed (not enough operands, leftover operands, unknown token). Division by zero isn't listed. We could raise ValueError anyway since it's an error. Safer to raise ValueError on division by zero too (it's reasonable). Use int(token) for operands; if fails, unknown token → ValueError. But note '-3' contains '-' which is operator; we need to distinguish operand '-3' from operator '-'. Approach: if token in ('+','-','*','/') treat as operator; else try int(token). That handles '-3'. Unknown token like 'abc' → int fails → ValueError.\n\nDivision: trunc toward zero: use int(a/b)? Float issues. Better: sign-based: q = abs(a)//abs(b); apply sign.\n\nStack: operators remove two operands; if fewer than 2 → ValueError. Push result. At end, if stack length != 1 → ValueError.\n\nEdge: token '-' alone operator. '-3' int parse works. Empty token string → int fails → ValueError.\n\nWrite code.",
+      "finish_reason": "stop",
+      "prompt_tokens": 89,
+      "gen_tokens": 718,
+      "prompt_tps": 114.76614785490464,
+      "gen_tps": 16.632894004551567,
+      "wall_s": 44.0,
+      "code": "def eval_rpn(tokens: list[str]) -> int:\n    operators = {'+', '-', '*', '/'}\n    stack: list[int] = []\n\n    for token in tokens:\n        if token in operators:\n            if len(stack) < 2:\n                raise ValueError(\"Malformed expression: not enough operands\")\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                result = a + b\n            elif token == '-':\n                result = a - b\n            elif token == '*':\n                result = a * b\n            else:  # '/'\n                if b == 0:\n                    raise ValueError(\"Division by zero\")\n                q = abs(a) // abs(b)\n                if (a < 0) != (b < 0):\n                    q = -q\n                result = q\n            stack.append(result)\n        else:\n            try:\n                stack.append(int(token))\n            except ValueError:\n                raise ValueError(f\"Unknown token: {token!r}\")\n\n    if len(stack) != 1:\n        raise ValueError(\"Malformed expression: leftover operands or empty expression\")\n    return stack[0]\n",
+      "error": null
+    }
+  ]
+}

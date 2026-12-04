@@ -1,0 +1,20 @@
+{
+  "id": "min_coins",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    coins = [c for c in coins if c > 0]\n    if not coins:\n        return -1\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        best = INF\n        for c in coins:\n            if c > i:\n                continue\n            if dp[i - c] + 1 < best:\n                best = dp[i - c] + 1\n        dp[i] = best\n    return dp[amount] if dp[amount] != INF else -1\n```",
+      "reasoning": "We need answer code block only. Need write solution. Problem: min coins unlimited supply positive denominations. Standard DP. Edge: amount negative? Spec says amount int; coins positive. amount 0 ->0. If amount<0, impossible -> -1 presumably. Denominations positive. Use dp array size amount+1. dp[0]=0, others infinity. For each amount i from 1..amount, dp[i]=min(dp[i-c]+1 for c in coins if c<=i). Return dp[amount] if finite else -1. Could optimize but fine. Use itertools? standard.\n\nNeed exactly one python code block no explanations.",
+      "finish_reason": "stop",
+      "prompt_tokens": 60,
+      "gen_tokens": 363,
+      "prompt_tps": 92.1040714604789,
+      "gen_tps": 16.524220581729253,
+      "wall_s": 22.6,
+      "code": "def min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    coins = [c for c in coins if c > 0]\n    if not coins:\n        return -1\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        best = INF\n        for c in coins:\n            if c > i:\n                continue\n            if dp[i - c] + 1 < best:\n                best = dp[i - c] + 1\n        dp[i] = best\n    return dp[amount] if dp[amount] != INF else -1\n",
+      "error": null
+    }
+  ]
+}

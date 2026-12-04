@@ -1,0 +1,20 @@
+{
+  "id": "lru_cache",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = max(0, capacity)\n        self._cache = OrderedDict()  # key -> value, ordered oldest -> newest\n\n    def get(self, key):\n        # Check presence first (without moving) to use exact dictionary semantics\n        if key not in self._cache:\n            return -1\n        value = self._cache[key]\n        self._cache.move_to_end(key, last=True)\n        return value\n\n    def put(self, key, value):\n        if self.capacity <= 0:\n            return\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key, last=True)\n            return\n        self._cache[key] = value\n        self._cache.move_to_end(key, last=True)\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n```",
+      "reasoning": "The user wants an LRU cache class. Standard implementation with OrderedDict (which is O(1) average) or doubly linked list + hash map. OrderedDict is the cleanest.\n\nNeed to be careful: `get` marks key as most recently used. In OrderedDict, move_to_end(key). `put` on existing key updates value, moves to end. On new key, insert, move to end (insert at end via __setitem__ then move_to_end — actually __setitem__ on existing key doesn't move to end, so move_to_end always). If over capacity, popitem(last=False).\n\nNote: capacity could be 0? Handle: if capacity <= 0, put does nothing, get returns -1. Keep robust. Also type hints. Return value or -1. Edge: what if stored value equals -1? Spec says return -1 for missing; that's the standard contract, accept it.\n\nWrite the code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 101,
+      "gen_tokens": 514,
+      "prompt_tps": 115.98996284875943,
+      "gen_tps": 16.504966788499917,
+      "wall_s": 32.0,
+      "code": "from collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = max(0, capacity)\n        self._cache = OrderedDict()  # key -> value, ordered oldest -> newest\n\n    def get(self, key):\n        # Check presence first (without moving) to use exact dictionary semantics\n        if key not in self._cache:\n            return -1\n        value = self._cache[key]\n        self._cache.move_to_end(key, last=True)\n        return value\n\n    def put(self, key, value):\n        if self.capacity <= 0:\n            return\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key, last=True)\n            return\n        self._cache[key] = value\n        self._cache.move_to_end(key, last=True)\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n",
+      "error": null
+    }
+  ]
+}

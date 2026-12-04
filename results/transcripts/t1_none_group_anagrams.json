@@ -1,0 +1,20 @@
+{
+  "id": "group_anagrams",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for word in words:\n        groups[tuple(sorted(word))].append(word)\n    result = []\n    for g in groups.values():\n        g.sort()\n        result.append(g)\n    result.sort(key=lambda g: g[0])\n    return result\n```",
+      "reasoning": "We need answer code only. Need solve. Let's reason.\n\nFunction group_anagrams(words): list[str] -> list[list[str]]. Group words that are anagrams: sorted(word) as key. Each group must be sorted (sort each list of words), duplicates kept (so all words retained). List of groups sorted by each group's first element. Since each group sorted, first element is min word in group. Sort groups by group[0]. Consider empty list: returns []. Duplicates: words can repeat; e.g. [\"a\",\"a\"] group [\"a\",\"a\"]. Good.\n\nImplementation:\nfrom collections import defaultdict\ndef group_anagrams(words):\n    groups = defaultdict(list)\n    for w in words:\n        groups[tuple(sorted(w))].append(w)\n    result = []\n    for k, v in groups.items():\n        v.sort()\n        result.append(v)\n    result.sort(key=lambda g: g[0])\n    return result\n\nEdge: empty word? words could include \"\". sorted(\"\")=[] key; group [\"\"] sorted; fine.\n\nNeed respond exactly one python code block no other text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 70,
+      "gen_tokens": 418,
+      "prompt_tps": 100.0195752597294,
+      "gen_tps": 16.240588783267942,
+      "wall_s": 26.4,
+      "code": "from collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for word in words:\n        groups[tuple(sorted(word))].append(word)\n    result = []\n    for g in groups.values():\n        g.sort()\n        result.append(g)\n    result.sort(key=lambda g: g[0])\n    return result\n",
+      "error": null
+    }
+  ]
+}

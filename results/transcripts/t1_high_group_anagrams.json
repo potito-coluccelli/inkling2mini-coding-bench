@@ -1,0 +1,20 @@
+{
+  "id": "group_anagrams",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in words:\n        key = tuple(sorted(word))\n        groups.setdefault(key, []).append(word)\n    sorted_groups = [sorted(group) for group in groups.values()]\n    return sorted(sorted_groups, key=lambda group: group[0])\n```",
+      "reasoning": "We need answer exactly one python code block no other text. Need craft solution. Need ensure constraints? none. Need produce complete solution imports included. Function signature. Case-sensitive exact chars. Group anagrams; each group sorted, duplicates kept; list of groups sorted by each group's first element.\n\nImplementation: dict mapping tuple(sorted(word)) -> list of words. Append. Then groups = [sorted(ws) for ws in dict.values()], sort by group[0]. Return. Since duplicates kept, same word appended multiple times; sorting list keeps duplicates. Sorting groups by first element: sorted(groups, key=lambda g:g[0]). Potential nuance: words empty? list[str] may include empty string. sorted('') tuple; group=['']; sort fine.\n\nNeed perhaps use import? No imports needed. The user says imports included; can include no imports. But \"complete solution (imports included)\" generic. Fine.\n\nNeed final only single```python code block```. No explanation.\n\nDouble-check sorting of groups by first element: Suppose groups [['ab'], ['a']] sorted by first element gives [['a'], ['ab']] because 'a' < 'ab'. Good. Duplicates across groups? Two identical words cannot be in different groups because same key; they are kept in same group. Good.\n\nNeed mention type hints. Python 3.9+? list[str] ok.\n\nFinal concise.",
+      "finish_reason": "stop",
+      "prompt_tokens": 70,
+      "gen_tokens": 446,
+      "prompt_tps": 99.21562957986433,
+      "gen_tps": 15.853385045056568,
+      "wall_s": 28.8,
+      "code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in words:\n        key = tuple(sorted(word))\n        groups.setdefault(key, []).append(word)\n    sorted_groups = [sorted(group) for group in groups.values()]\n    return sorted(sorted_groups, key=lambda group: group[0])\n",
+      "error": null
+    }
+  ]
+}

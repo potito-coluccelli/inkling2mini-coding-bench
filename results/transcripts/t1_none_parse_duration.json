@@ -1,0 +1,20 @@
+{
+  "id": "parse_duration",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"invalid duration\")\n    match = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if match is None:\n        raise ValueError(\"invalid duration\")\n    h, m, sec = match.groups()\n    if h is None and m is None and sec is None:\n        raise ValueError(\"invalid duration\")\n    return (int(h) * 3600 if h is not None else 0) + (int(m) * 60 if m is not None else 0) + (int(sec) if sec is not None else 0)\n```",
+      "reasoning": "We need answer with a single python code block containing complete solution. Need parse_duration function. Must ensure raise ValueError for invalid. Let's think carefully.\n\nRequirements: strings like '1h30m15s', '45m', '2h', '10s'. Units h,m,s; each at most once; must appear in order h,m,s; numbers non-negative integers with one or more digits. Raise ValueError for anything else (empty string, unknown unit, wrong order, repeated unit, missing number, whitespace).\n\nNeed parse_duration(s: str) -> int returning seconds.\n\nImplementation: Validate characters. Could use regex: ^(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?$ but must ensure at least one unit present and order. Since order enforced by pattern with optional groups in order, missing number? Pattern requires digits before unit; if 'h' alone doesn't match, good. Whitespace doesn't match. Empty string: pattern would match empty (all optional), so need check s nonempty and maybe at least one group matched. Also string like '1h2h' doesn't match due repeated unit, good. '15s1h' order wrong doesn't match? Pattern h optional then m optional then s optional; '15s...' first group expects digits then h; at pos0 '15' then 's' not h, h group could be empty, m group expects digits then m but sees '1'? Wait '15s' starts with '1' digit; m group pattern ([0-9]+)m could match '15' then expects 'm' but sees 's', fail; s group expects digits then s; starting at pos0 could match '15' then 's' good, then remaining '1h' doesn't match end -> overall fail. Good. '1H' unknown unit fails. '10 ' includes whitespace fails. Empty fails via check.\n\nCould simply use regex and sum. Need ensure type str? Probably not necessary, but can handle non-str? Not required. If input is not str, regex will error TypeError not ValueError. Could check isinstance(s, str) else raise ValueError. Reasonable.\n\nNeed only code block, no explanation. Include function. Maybe from re import fullmatch? Use re.fullmatch.\n\nPotential subtlety: numbers non-negative integers one or more digits; pattern [0-9]+ allows leading zeros, fine ('007s'). Each unit at most once and order; optional groups enforce. Need at least one unit present: groups not all None. Seconds = int(h or 0)*3600 + int(m or 0)*60 + int(s or 0).\n\nEdge: '0s' returns 0, valid? non-negative integer, yes. '0h0m0s' valid.\n\nNeed final only code block. No extra text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 111,
+      "gen_tokens": 886,
+      "prompt_tps": 119.62070537420266,
+      "gen_tps": 16.296177520724964,
+      "wall_s": 55.3,
+      "code": "import re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"invalid duration\")\n    match = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if match is None:\n        raise ValueError(\"invalid duration\")\n    h, m, sec = match.groups()\n    if h is None and m is None and sec is None:\n        raise ValueError(\"invalid duration\")\n    return (int(h) * 3600 if h is not None else 0) + (int(m) * 60 if m is not None else 0) + (int(sec) if sec is not None else 0)\n",
+      "error": null
+    }
+  ]
+}

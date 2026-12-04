@@ -1,0 +1,20 @@
+{
+  "id": "group_anagrams",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for word in words:\n        groups[''.join(sorted(word))].append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n```",
+      "reasoning": "We need answer code block only. Need produce complete solution. Let's reason details: group anagrams case-sensitive exact characters. Each group sorted, duplicates kept; list of groups sorted by each group's first element. Use Counter or sorted tuple. Implementation:\n\nfrom collections import defaultdict\ndef group_anagrams(words):\n    groups=defaultdict(list)\n    for w in words:\n        groups[''.join(sorted(w))].append(w)\n    out=[]\n    for key, vals in groups.items():\n        out.append(sorted(vals))\n    out.sort(key=lambda g: g[0])\n    return out\n\nEdge cases empty words? group key '' works, group sorted. Fine.\n\nNeed final single python code block. No explanation.",
+      "finish_reason": "stop",
+      "prompt_tokens": 70,
+      "gen_tokens": 296,
+      "prompt_tps": 102.77748820628324,
+      "gen_tps": 16.567926504902672,
+      "wall_s": 18.6,
+      "code": "from collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for word in words:\n        groups[''.join(sorted(word))].append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n",
+      "error": null
+    }
+  ]
+}

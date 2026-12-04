@@ -1,0 +1,20 @@
+{
+  "id": "spiral",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef spiral(matrix: list[list[int]]) -> list[int]:\n    result = []\n    if not matrix or not matrix[0]:\n        return result\n\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n\n    while top <= bottom and left <= right:\n        for i in range(left, right + 1):\n            result.append(matrix[top][i])\n        top += 1\n\n        for i in range(top, bottom + 1):\n            result.append(matrix[i][right])\n        right -= 1\n\n        if top <= bottom:\n            for i in range(right, left - 1, -1):\n                result.append(matrix[bottom][i])\n            bottom -= 1\n\n        if left <= right:\n            for i in range(bottom, top - 1, -1):\n                result.append(matrix[i][left])\n            left += 1\n\n    return result\n```",
+      "reasoning": "We need answer with code block only. Need implement spiral for matrix list[list[int]]. Handle empty matrices including [] and [究竟？ [ []]]. Standard algorithm.\n\nConsider empty: matrix == [] -> return []. Also rows maybe empty: matrix=[[]]. Need handle if any row empty? Probably matrix of rows each list; could have irregular rows? Assume rectangular. Handle robustly: flatten? Safer: if not matrix or not matrix[0]: return []. But rows could be inconsistent. Standard:\n\ndef spiral(matrix):\n    result=[]\n    if not matrix or not matrix[0]: return result\n    top=0; bottom=len(matrix)-1; left=0; right=len(matrix[0])-1\n    while top<=bottom and left<=right:\n        for i in range(left,right+1): result.append(matrix[top][i])\n        top+=1\n        for i in range(top,bottom+1):\n            if left<=right: result.append(matrix[i][right])\n        right-=1\n        if top<=bottom:\n            for i in range(right,left-1,-1): result.append(matrix[bottom][i])\n        bottom-=1\n        if left<=right:\n            for i in range(bottom,top-1,-1): result.append(matrix[i][left])\n        left+=1\n    return result\n\nCheck single row: matrix=[[1,2,3]]. top=0 bottom=0 left=0 right=2. top loop append 1,2,3; top=1. right vertical loop: range(1,1) empty. right=1. top<=bottom? 1<=0 false so skip bottom row. bottom=-1. left<=right? 0<=1 true, left vertical loop range(-1,0,-1) empty. left=1. Repeat: top=1 bottom=-1 false. return [1,2,3]. Good.\n\nSingle col: matrix=[[1],[2],[3]]. top loop append 1. top=1. right loop range(1,3): append (1][0]? matrix[1][right=0]=2, matrix[2][0]=3. right=-1. top<=bottom? 1<=2 true: bottom row loop range(-1, -1, -1)? right=-1, left=0, range(-1, -1, -1) empty. bottom=1. left<=right?0<=-1 false. left=1. repeat condition false. return [1,2,3]. Good.\n\nEmpty rows: matrix=[[], []]? matrix[0] empty -> return []. Good. matrix=[[ ]] returns [].\n\nEdge: matrix[0] exists but row shorter? Assume rectangular.\n\nUse collections? no.\n\nReturn code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 62,
+      "gen_tokens": 967,
+      "prompt_tps": 95.90100541376644,
+      "gen_tps": 25.62514273217765,
+      "wall_s": 38.4,
+      "code": "def spiral(matrix: list[list[int]]) -> list[int]:\n    result = []\n    if not matrix or not matrix[0]:\n        return result\n\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n\n    while top <= bottom and left <= right:\n        for i in range(left, right + 1):\n            result.append(matrix[top][i])\n        top += 1\n\n        for i in range(top, bottom + 1):\n            result.append(matrix[i][right])\n        right -= 1\n\n        if top <= bottom:\n            for i in range(right, left - 1, -1):\n                result.append(matrix[bottom][i])\n            bottom -= 1\n\n        if left <= right:\n            for i in range(bottom, top - 1, -1):\n                result.append(matrix[i][left])\n            left += 1\n\n    return result\n",
+      "error": null
+    }
+  ]
+}

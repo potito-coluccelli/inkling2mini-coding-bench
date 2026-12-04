@@ -1,0 +1,20 @@
+{
+  "id": "int_to_roman",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or isinstance(n, bool) or n < 1 or n > 3999:\n        raise ValueError(\"n must be an integer between 1 and 3999\")\n    numerals = [\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\"),\n    ]\n    result = []\n    for value, symbol in numerals:\n        while n >= value:\n            result.append(symbol)\n            n -= value\n    return \"\".join(result)\n```",
+      "reasoning": "We need answer with a single python code block, no explanations. Need write function int_to_roman. Validate range 1..3999 raise ValueError otherwise. Handle bool? n bool is int subclass; 1..3999 bool passes maybe acceptable. Use standard algorithm. Ensure code block only.\n\nNeed be careful final only code block. Implement:\n\ndef int_to_roman(n:int)->str:\n    if not isinstance(n,int) or isinstance(n,bool):? Problem doesn't specify; raising ValueError outside range. Could just check n<1 or n>3999. For non-int maybe TypeError natural. But type annotation int. Keep simple.\n\nValueError outside range. Use list of (1000,'M'),(900,'CM'),(500,'D'),(400,'CD'),(100,'C'),(90,'XC'),(50,'L'),(40,'XL'),(10,'X'),(9,'IX'),(5,'V'),(4,'IV'),(1,'I'). Iterate subtract.\n\nReturn ''.join.\n\nEdge: n not integer? Could cause weird comparisons; if float 1.5, not formatted. Spec only int. Could raise ValueError for non-int? It says outside range; not necessary. But maybe safe to raise ValueError if not isinstance(n,int)? That's TypeError semantically. Leave.\n\nFinal only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 103,
+      "gen_tokens": 596,
+      "prompt_tps": 57.03735780808202,
+      "gen_tps": 16.389459841967042,
+      "wall_s": 38.2,
+      "code": "def int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or isinstance(n, bool) or n < 1 or n > 3999:\n        raise ValueError(\"n must be an integer between 1 and 3999\")\n    numerals = [\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\"),\n    ]\n    result = []\n    for value, symbol in numerals:\n        while n >= value:\n            result.append(symbol)\n            n -= value\n    return \"\".join(result)\n",
+      "error": null
+    }
+  ]
+}

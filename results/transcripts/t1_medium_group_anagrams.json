@@ -1,0 +1,20 @@
+{
+  "id": "group_anagrams",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in words:\n        key = tuple(sorted(word))\n        groups.setdefault(key, []).append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n```",
+      "reasoning": "We need answer with exactly one python code block no explanation. Need solve. Need be careful with spec. group_anagrams(words: list[str]) -> list[list[str]]. Group words that are anagrams (case-sensitive exact chars). Each group sorted, duplicates kept; list of groups sorted by each group's first element.\n\nNeed produce complete solution imports included. Simple. Use sorted(word) tuple as key, dict groups. Then groups = sorted(groups.values(), key=lambda g: g[0])? Each group sorted already, first element minimal. Sorting list by first element. If duplicate first elements across groups? Can two groups have same first element? Since groups are disjoint sets of words, first element unique per group? If groups contain same word then same group, so no. Sorting by first element fine.\n\nCase-sensitive exact characters: sorting uses default lexicographic by Unicode code points. That's standard.\n\nNeed include def. No extra text. Final exactly one python code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 70,
+      "gen_tokens": 338,
+      "prompt_tps": 101.5377161846768,
+      "gen_tps": 16.28144462697592,
+      "wall_s": 21.5,
+      "code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in words:\n        key = tuple(sorted(word))\n        groups.setdefault(key, []).append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n",
+      "error": null
+    }
+  ]
+}

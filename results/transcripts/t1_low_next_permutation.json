@@ -1,0 +1,20 @@
+{
+  "id": "next_permutation",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef next_permutation(nums: list[int]) -> list[int]:\n    if not nums:\n        return []\n    res = list(nums)\n    n = len(res)\n    i = n - 2\n    while i >= 0 and res[i] >= res[i + 1]:\n        i -= 1\n    if i < 0:\n        res.sort()\n        return res\n    j = n - 1\n    while res[j] <= res[i]:\n        j -= 1\n    res[i], res[j] = res[j], res[i]\n    res[i + 1:] = reversed(res[i + 1:])\n    return res\n```",
+      "reasoning": "We need answer with single code block only. Need implement next_permutation with duplicates. Standard algorithm: find largest i such that nums[i] < nums[i+1] scanning from right. If none, return sorted copy. Else find largest j > i such that nums[j] > nums[i] (scanning from right works). Swap. Reverse suffix after i. Return new list. For empty list return [].\n\nEdge cases duplicates: standard works. Need be careful i index: scanning i from len-2 down to 0, if nums[i] < nums[i+1] break. Then j scanning from len-1 down to i+1 while nums[j] <= nums[i] decrement; j must exist. Good.\n\nWrite code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 62,
+      "gen_tokens": 359,
+      "prompt_tps": 96.3160658304775,
+      "gen_tps": 16.186249292925403,
+      "wall_s": 22.8,
+      "code": "def next_permutation(nums: list[int]) -> list[int]:\n    if not nums:\n        return []\n    res = list(nums)\n    n = len(res)\n    i = n - 2\n    while i >= 0 and res[i] >= res[i + 1]:\n        i -= 1\n    if i < 0:\n        res.sort()\n        return res\n    j = n - 1\n    while res[j] <= res[i]:\n        j -= 1\n    res[i], res[j] = res[j], res[i]\n    res[i + 1:] = reversed(res[i + 1:])\n    return res\n",
+      "error": null
+    }
+  ]
+}

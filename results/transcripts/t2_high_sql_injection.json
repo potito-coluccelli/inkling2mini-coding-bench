@@ -1,0 +1,16 @@
+{
+  "id": "sql_injection",
+  "fixed": true,
+  "explanation_kw": true,
+  "explanation": "Root cause:\nThe `name` is interpolated directly into the SQL string with an f-string, so the apostrophe in `O'Brien` terminates the string literal (SQL syntax error / failed match). The fix is to keep the SQL fixed and bind the value as a parameter.",
+  "error": null,
+  "content": "Root cause:\nThe `name` is interpolated directly into the SQL string with an f-string, so the apostrophe in `O'Brien` terminates the string literal (SQL syntax error / failed match). The fix is to keep the SQL fixed and bind the value as a parameter.\n\n```python\nimport sqlite3\n\ndef make_db():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE users (name TEXT, email TEXT)\")\n    db.executemany(\"INSERT INTO users VALUES (?, ?)\",\n                   [(\"alice\", \"a@x.io\"), (\"bob\", \"b@x.io\"), (\"O'Brien\", \"o@x.io\")])\n    return db\n\ndef find_user(db, name):\n    \"\"\"Return list of (name, email) rows matching name exactly.\"\"\"\n    query = \"SELECT name, email FROM users WHERE name = ?\"\n    return db.execute(query, (name,)).fetchall()\n```",
+  "reasoning": "The user wants me to identify the bug in Python code. The bug is SQL injection via f-string interpolation. The name \"O'Brien\" contains a single quote, which breaks the SQL query / causes a syntax error or incorrect result.\n\nThe fix: use parameterized queries. Same function/class names and signatures.\n\nLet me write the response.\n\nRoot cause: The query is built by f-string interpolation of `name`, so embedded quotes (like in \"O'Brien\") break out of the string literal / cause SQL syntax error or wrong match. Fix by binding parameters.\n\nCode:\n```python\nimport sqlite3\n\ndef make_db():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE users (name TEXT, email TEXT)\")\n    db.executemany(\"INSERT INTO users VALUES (?, ?)\",\n                   [(\"alice\", \"a@x.io\"), (\"bob\", \"b@x.io\"), (\"O'Brien\", \"o@x.io\")])\n    return db\n\ndef find_user(db, name):\n    \"\"\"Return list of (name, email) rows matching name exactly.\"\"\"\n    query = \"SELECT name, email FROM users WHERE name = ?\"\n    return db.execute(query, (name,)).fetchall()\n```\n\nThat's it. Keep concise.",
+  "finish_reason": "stop",
+  "prompt_tokens": 318,
+  "gen_tokens": 579,
+  "prompt_tps": 145.4200902884988,
+  "gen_tps": 16.538235915016816,
+  "wall_s": 37.2,
+  "code": "import sqlite3\n\ndef make_db():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE users (name TEXT, email TEXT)\")\n    db.executemany(\"INSERT INTO users VALUES (?, ?)\",\n                   [(\"alice\", \"a@x.io\"), (\"bob\", \"b@x.io\"), (\"O'Brien\", \"o@x.io\")])\n    return db\n\ndef find_user(db, name):\n    \"\"\"Return list of (name, email) rows matching name exactly.\"\"\"\n    query = \"SELECT name, email FROM users WHERE name = ?\"\n    return db.execute(query, (name,)).fetchall()\n"
+}

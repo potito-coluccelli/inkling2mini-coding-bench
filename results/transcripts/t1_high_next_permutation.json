@@ -1,0 +1,20 @@
+{
+  "id": "next_permutation",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef next_permutation(nums: list[int]) -> list[int]:\n    a = list(nums)\n    n = len(a)\n    if n < 2:\n        return a\n    i = n - 2\n    while i >= 0 and a[i] >= a[i + 1]:\n        i -= 1\n    if i < 0:\n        return sorted(a)\n    j = n - 1\n    while a[j] <= a[i]:\n        j -= 1\n    a[i], a[j] = a[j], a[i]\n    a[i + 1:] = reversed(a[i + 1:])\n    return a\n```",
+      "reasoning": "We need answer coding problem. Need produce complete python module? User says write function returning new list. Standard next permutation with duplicates: find largest i such that nums[i] < nums[i+1]; if none return sorted ascending copy. Else find largest j > i such that nums[j] > nums[i]; swap; reverse suffix from i+1. Handle empty list -> returns []. Need ensure new list. Provide only code block with function. They might expect class Solution? Prompt: \"Write `next_permutation(nums: list[int]) -> list[int]`\". So standalone function.\n\nNeed perhaps import nothing. Return list(sorted(nums)) for none? But duplicates okay.\n\nEdge cases: nums empty; list with 1 element: no i (i from len-2 down to 0) actually loop for i in range(len(nums)-1,-1,-1): if nums[i]<nums[i+1], break; else i=-1. If none, sorted(nums). Then j from len-1 down to i+1 if nums[j]>nums[i]; swap; nums[i+1:]=reversed(nums[i+1:]). New list: we should copy first: a = list(nums). Then mutate. Return.\n\nNeed only code block no explanations. Ensure exact format exactly one python code block no other text. No tests. Good.\n\nNeed consider if bool? Fine.\n\nWe should provide function with type hints. Use list[int] lowercase requires py3.9+. Fine.\n\nFinal answer only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 62,
+      "gen_tokens": 550,
+      "prompt_tps": 93.2231295606033,
+      "gen_tps": 15.6424503964079,
+      "wall_s": 35.8,
+      "code": "def next_permutation(nums: list[int]) -> list[int]:\n    a = list(nums)\n    n = len(a)\n    if n < 2:\n        return a\n    i = n - 2\n    while i >= 0 and a[i] >= a[i + 1]:\n        i -= 1\n    if i < 0:\n        return sorted(a)\n    j = n - 1\n    while a[j] <= a[i]:\n        j -= 1\n    a[i], a[j] = a[j], a[i]\n    a[i + 1:] = reversed(a[i + 1:])\n    return a\n",
+      "error": null
+    }
+  ]
+}

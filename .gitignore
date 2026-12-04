@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+results/done.flag
+results/t3_workdir_ref/
+results/t3_workdir_*/tests/test_hidden.py
+.pytest_cache/
+*.tmp

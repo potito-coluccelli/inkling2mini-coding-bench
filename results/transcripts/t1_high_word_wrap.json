@@ -1,0 +1,20 @@
+{
+  "id": "word_wrap",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = \"\"\n    for word in words:\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current = current + \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n```",
+      "reasoning": "We need answer only code block with complete solution. Need think through requirements.\n\nFunction word_wrap(text: str, width: int) -> list[str]. Greedy word wrapping. Words separated by any whitespace; lines contain words joined by single spaces and must not exceed width characters, except that a word longer than width goes on its own line unbroken. Empty/whitespace-only text returns [].\n\nImplementation: split text.split() to get words. If width <=0? Not specified. Could handle: if width <= 0 maybe what? Lines must not exceed width; words longer than width go on own line unbroken. If width is 0 or negative, every word goes own line? Joining two words would exceed. Greedy: current line accumulates words; adding word with space: if not current: current=word; elif len(current)+1+len(word) <= width: current += ' '+word else: yield current; current=word. At end yield current if current. If width negative: current empty gets first word even if longer; second word: len(current)+1+len(word) <= width false (negative) so yield. Fine. Actually if current word itself longer, it's yielded anyway.\n\nAlternative use text.split() which splits on any whitespace. Empty returns []. Good.\n\nNeed single python code block only. Include function. Maybe handle None? Not needed.\n\nEdge: width could be 1, words longer than 1 go own line unbroken. Fine.\n\nWrite code.",
+      "finish_reason": "stop",
+      "prompt_tokens": 79,
+      "gen_tokens": 473,
+      "prompt_tps": 101.06566709736845,
+      "gen_tps": 16.35314420898958,
+      "wall_s": 29.7,
+      "code": "def word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = \"\"\n    for word in words:\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current = current + \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n",
+      "error": null
+    }
+  ]
+}

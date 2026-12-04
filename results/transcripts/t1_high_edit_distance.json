@@ -1,0 +1,20 @@
+{
+  "id": "edit_distance",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef edit_distance(a: str, b: str) -> int:\n    if len(a) < len(b):\n        a, b = b, a\n    m, n = len(a), len(b)\n    prev = list(range(n + 1))\n    for i in range(1, m + 1):\n        curr = [0] * (n + 1)\n        curr[0] = i\n        ai = a[i - 1]\n        for j in range(1, n + 1):\n            cost = 0 if ai == b[j - 1] else 1\n            up = prev[j] + 1\n            left = curr[j - 1] + 1\n            diag = prev[j - 1] + cost\n            v = up\n            if left < v:\n                v = left\n            if diag < v:\n                v = diag\n            curr[j] = v\n        prev = curr\n    return prev[n]\n```",
+      "reasoning": "We need answer with single code block containing complete solution, function edit_distance. Need think about implementation. Simple dynamic programming O(mn) time, O(min(m,n)) space. For 1000x1000 = 1e6 cells, pure Python should run under 2 seconds likely ~0.5-1.5s. Could optimize with two rows and maybe only compute row. Pure Python 1e6 iterations with inner ops should be fine (~0.5s). Could also use early termination by length difference? Not enough. Need ensure returns int. Implementation:\n\ndef edit_distance(a,b):\n    if len(a) < len(b): swap so b? Standard: let m = len(a), n = len(b); if m < n, maybe use a as longer? Space O(min). Keep dp for shorter string. Approach:\n\nif len(a) < len(b):\n    a, b = b, a  # now len(a) >= len(b)? Actually we want dp length = min(len(a), len(b)). If a longer, dp length n = len(b).\nm = len(a); n = len(b)\nprev = list(range(n+1))\nfor i in range(1, m+1):\n    curr = [i]*(n+1)\n    ai = a[i-1]\n    for j in range(1, n+1):\n        cost = 0 if ai == b[j-1] else 1\n        val = curr[j-1] + 1\n        if prev[j] + 1 < val: val = prev[j] + 1\n        if prev[j-1] + cost < val: val = prev[j-1] + cost\n        curr[j] = val\n    prev = curr\nreturn prev[n]\n\nThat's 1e6 iterations, each maybe 10-20 bytecode ops... roughly ~0.3-0.6 s. Good. Alternatively use numba not allowed. Could use a smarter algorithm like banded, but 1000 length fine.\n\nCould also micro-optimize by local variables. Ensure function defined.\n\nShould we handle cases? empty strings fine.\n\nPotential further optimization: if abs(m-n) == m etc. Not needed.\n\nNeed output only code block. No explanation. Include maybe just code.",
+      "finish_reason": "stop",
+      "prompt_tokens": 54,
+      "gen_tokens": 821,
+      "prompt_tps": 91.8137812485654,
+      "gen_tps": 16.734826731583645,
+      "wall_s": 49.7,
+      "code": "def edit_distance(a: str, b: str) -> int:\n    if len(a) < len(b):\n        a, b = b, a\n    m, n = len(a), len(b)\n    prev = list(range(n + 1))\n    for i in range(1, m + 1):\n        curr = [0] * (n + 1)\n        curr[0] = i\n        ai = a[i - 1]\n        for j in range(1, n + 1):\n            cost = 0 if ai == b[j - 1] else 1\n            up = prev[j] + 1\n            left = curr[j - 1] + 1\n            diag = prev[j - 1] + cost\n            v = up\n            if left < v:\n                v = left\n            if diag < v:\n                v = diag\n            curr[j] = v\n        prev = curr\n    return prev[n]\n",
+      "error": null
+    }
+  ]
+}

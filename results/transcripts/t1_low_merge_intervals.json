@@ -1,0 +1,20 @@
+{
+  "id": "merge_intervals",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted((list(iv) for iv in intervals), key=lambda iv: iv[0])\n    merged = []\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n```",
+      "reasoning": "We need answer with code block only. Need craft solution. Requirements: merge_intervals list[list[int]], inclusive overlapping/touching intervals merge. Input may unsorted; output sorted by start. Do not mutate input.\n\nImplementation: copy intervals, sort by start, iterate, if current start <= last end (touch/overlap) update end = max(end, current end), else append.\n\nNo mutation: create new list of new lists. Sorting a copy. Note intervals inside may be referenced; building new lists new each time. Fine.\n\nEdge: empty input returns [].\n\nProvide just code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 147,
+      "gen_tokens": 293,
+      "prompt_tps": 81.36038999853882,
+      "gen_tps": 16.934338436581278,
+      "wall_s": 19.2,
+      "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted((list(iv) for iv in intervals), key=lambda iv: iv[0])\n    merged = []\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n",
+      "error": null
+    }
+  ]
+}

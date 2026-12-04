@@ -1,0 +1,20 @@
+{
+  "id": "word_wrap",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = \"\"\n    for word in words:\n        candidate = word if not current else current + \" \" + word\n        if len(candidate) <= width:\n            current = candidate\n        else:\n            if current:\n                lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n```",
+      "reasoning": "We need answer with single python code block. Need implement word_wrap. Greedy wrapping: split text into words by whitespace. For each word, if current line empty, candidate = word; else candidate = current + ' ' + word. If len(candidate) <= width: current = candidate else: push current (if nonempty), current = word (even if len(word)>width). At end push current if nonempty. width could be 0? Words longer than width go own line unbroken. If width=0, candidate with single word length>0 >0, but line containing word unbroken; pushing current nonempty then current=word at end push. That works. Need ensure words longer than width on own line. Yes.\n\nReturn list of strings. Use text.split(). Straightforward.\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 79,
+      "gen_tokens": 313,
+      "prompt_tps": 108.91383950236025,
+      "gen_tps": 16.931634996278568,
+      "wall_s": 19.2,
+      "code": "def word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = \"\"\n    for word in words:\n        candidate = word if not current else current + \" \" + word\n        if len(candidate) <= width:\n            current = candidate\n        else:\n            if current:\n                lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n",
+      "error": null
+    }
+  ]
+}

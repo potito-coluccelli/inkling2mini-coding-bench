@@ -1,0 +1,20 @@
+{
+  "id": "topo_sort",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport heapq\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    for targets in graph.values():\n        nodes.update(targets)\n\n    in_degree = {n: 0 for n in nodes}\n    for targets in graph.values():\n        for v in targets:\n            in_degree[v] += 1\n\n    heap = [n for n, d in in_degree.items() if d == 0]\n    heapq.heapify(heap)\n\n    result = []\n    while heap:\n        u = heapq.heappop(heap)\n        result.append(u)\n        for v in graph.get(u, []):\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(result) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    return result\n```",
+      "reasoning": "We need to write topological sort where graph[u] lists nodes that u must come BEFORE. So edges u->v meaning u before v. Nodes may appear only as targets (e.g., graph = {\"a\": [\"b\"]} — \"b\" appears only as target). Need to include all nodes, those only as targets.\n\nLexicographic smallest always: use min-heap of nodes with in-degree 0 (in-degree = number of predecessors). Wait: edge u->v means u before v; in-degree of v = number of u that point to v. Nodes with in-degree 0 are available (nothing must come before them). Pick lexicographically smallest available.\n\nCompute nodes = keys ∪ values. In-degree count for each node: number of incoming edges (count duplicates? Assume simple graph; but use count of edges). Cycle detection: if processed < total nodes, raise ValueError.\n\nEdge case: self-loop — in-degree never zero, processed < total, raise ValueError. Good.\n\nLexicographic smallest: use heapq with strings.\n\nReturn list.\n\nCode:\n\nimport heapq\n\ndef topo_sort(graph):\n    nodes = set(graph)\n    in_degree = {}\n    adj = {u: [] for u in graph}  # or just use graph\n    for u, targets in graph.items():\n        for v in targets:\n            nodes.add(v)\n    # initialize in_degree for all nodes\n    in_degree = {n: 0 for n in nodes}\n    # count edges\n    for u, targets in graph.items():\n        for v in targets:\n            in_degree[v] += 1\n    heap = [n for n, d in in_degree.items() if d == 0]\n    heapq.heapify(heap)\n    result = []\n    while heap:\n        u = heapq.heappop(heap)\n        result.append(u)\n        for v in graph.get(u, []):\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(heap, v)\n    if len(result) != len(nodes):\n        raise ValueError(\"cycle detected\")\n    return result\n\nNote: duplicates in targets list would cause in_degree count > 1, decrement same number, fine. Self-loop: u in graph[u], in_degree[u] >=1, never zero; all nodes maybe processed except cycle nodes; len < total → raise. Good.\n\nReturn single code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 93,
+      "gen_tokens": 871,
+      "prompt_tps": 113.9507585689745,
+      "gen_tps": 16.591434681381045,
+      "wall_s": 53.3,
+      "code": "import heapq\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    for targets in graph.values():\n        nodes.update(targets)\n\n    in_degree = {n: 0 for n in nodes}\n    for targets in graph.values():\n        for v in targets:\n            in_degree[v] += 1\n\n    heap = [n for n, d in in_degree.items() if d == 0]\n    heapq.heapify(heap)\n\n    result = []\n    while heap:\n        u = heapq.heappop(heap)\n        result.append(u)\n        for v in graph.get(u, []):\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(result) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    return result\n",
+      "error": null
+    }
+  ]
+}

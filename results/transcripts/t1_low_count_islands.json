@@ -1,0 +1,20 @@
+{
+  "id": "count_islands",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef count_islands(grid: list[str]) -> int:\n    if not grid:\n        return 0\n    rows = len(grid)\n    cols = len(grid[0])\n    visited = [[False] * cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and not visited[r][c]:\n                count += 1\n                visited[r][c] = True\n                stack = [(r, c)]\n                while stack:\n                    x, y = stack.pop()\n                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < rows and 0 <= ny < cols and not visited[nx][ny] and grid[nx][ny] == '1':\n                            visited[nx][ny] = True\n                            stack.append((nx, ny))\n    return count\n```",
+      "reasoning": "We need answer with code block only. Need implement count_islands with iterative flood fill. Grid list[str], equal lengths. Empty -> 0. Also handle grid of rows? Equal-length strings. If grid nonempty but rows maybe zero length? \"Empty grid -> 0\" means grid == []. Could also rows empty strings; then area zero -> 0. 4-directional.\n\nImplementation:\n\ndef count_islands(grid):\n    if not grid: return 0\n    rows=len(grid); cols=len(grid[0]) maybe if all rows empty. Better cols=max(len(r) for r in grid) but equal-length. Use len(grid[0]) if rows else 0.\n    visited = [[False]*cols for _ in range(rows)]\n    count=0\n    for r in range(rows):\n        row=grid[r]\n        for c in range(len(row)):  # but visited width cols\n            if row[c]=='1' and not visited[r][c]:\n                count+=1\n                stack=[(r,c)]; visited[r][c]=True\n                while stack:\n                    x,y=stack.pop()\n                    for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):\n                        nx,ny=x+dx,y+dy\n                        if 0<=nx<rows and 0<=ny<cols and not visited[nx][ny] and grid[nx][ny]=='1':\n                            visited[nx][ny]=True\n                            stack.append((nx,ny))\n    return count\n\nEdge cases: rows empty strings, cols=0, loops no iters. But visited rows with cols 0 fine. If grid is list of empty strings, grid[0] len 0, cols=0. Good.\n\nNeed provide complete solution imports included—no imports needed. Single code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 83,
+      "gen_tokens": 787,
+      "prompt_tps": 106.81313363995996,
+      "gen_tps": 16.457371200027538,
+      "wall_s": 48.6,
+      "code": "def count_islands(grid: list[str]) -> int:\n    if not grid:\n        return 0\n    rows = len(grid)\n    cols = len(grid[0])\n    visited = [[False] * cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and not visited[r][c]:\n                count += 1\n                visited[r][c] = True\n                stack = [(r, c)]\n                while stack:\n                    x, y = stack.pop()\n                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < rows and 0 <= ny < cols and not visited[nx][ny] and grid[nx][ny] == '1':\n                            visited[nx][ny] = True\n                            stack.append((nx, ny))\n    return count\n",
+      "error": null
+    }
+  ]
+}

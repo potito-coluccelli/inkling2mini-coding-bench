@@ -1,0 +1,20 @@
+{
+  "id": "business_days",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom datetime import date\n\n\ndef business_days(start: date, end: date) -> int:\n    if end < start:\n        return -business_days(end, start)\n\n    total = (end - start).days\n    weeks, rem = divmod(total, 7)\n    count = weeks * 5\n\n    start_weekday = start.weekday()\n    for i in range(rem):\n        if (start_weekday + i) % 7 < 5:\n            count += 1\n\n    return count\n```",
+      "reasoning": "We need answer with single python code block. Need solve. Need craft O(1) business days count Monday-Friday in half-open [start,end). If end<start return -business_days(end,start).\n\nImplementation: helper count(start,end) for start<=end. Number of days total = (end-start).days. Need count of weekdays. For each day index i from 0 to total-1, date=start+i days, weekday = (start.weekday()+i)%7, weekday<5 is business. Count = total - number of Saturdays - Sundays. Since weekdays per week=5. Easiest: full weeks = total//7; remainder=total%7; baseline=full_weeks*5; remainder dates have weekday values (start.weekday()+j)%7; add 1 if <5. O(1) since remainder<7.\n\nFor reversed: return -business_days(end,start). Careful if equal return 0. public function handles.\n\nNeed include imports: from datetime import date. Code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 89,
+      "gen_tokens": 382,
+      "prompt_tps": 111.29451780712286,
+      "gen_tps": 16.86105411592935,
+      "wall_s": 23.5,
+      "code": "from datetime import date\n\n\ndef business_days(start: date, end: date) -> int:\n    if end < start:\n        return -business_days(end, start)\n\n    total = (end - start).days\n    weeks, rem = divmod(total, 7)\n    count = weeks * 5\n\n    start_weekday = start.weekday()\n    for i in range(rem):\n        if (start_weekday + i) % 7 < 5:\n            count += 1\n\n    return count\n",
+      "error": null
+    }
+  ]
+}
