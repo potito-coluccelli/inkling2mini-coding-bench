@@ -1,0 +1,20 @@
+{
+  "id": "business_days",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom datetime import date\n\ndef business_days(start: date, end: date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    days = (end - start).days\n    weeks, rem = divmod(days, 7)\n    count = weeks * 5\n    start_weekday = start.weekday()\n    for i in range(rem):\n        if (start_weekday + i) % 7 < 5:\n            count += 1\n    return count\n```",
+      "reasoning": "We need answer with single python code block, no extra explanations. Need implement business_days(start,end). Use only stdlib. Need ensure O(1). Approach: normalize sign; count weekdays in [start,end). Use date.weekday(): Monday=0 ... Sunday=6. Need count of weekdays between two dates. We can compute number of days total and subtract number of weekends (Sat/Sun). Counting weekends via formulas.\n\nSimplest: count Mondays..Fridays by using epoch difference. Let day_index = (date - date(1970,1,?)).days? Simpler: compute total_days = (end-start).days. Need number of weekdays in range [start,end).\n\nStandard formula: number of weekdays in [start,end) = total_days - weekend_days. Weekend days: count of days with weekday()>=5.\n\nCould compute per week: For each day d, weekday = (start.weekday() + (d - start).days) % 7. We need count over range. Use divmod: full_weeks = total_days // 7; remainder = total_days % 7. full_weeks * 5 + sum of weekdays among first `remainder` days from start (if weekend count small loop up to 6, constant). That's O(1). For negative, return -business_days(end,start).\n\nAlternatively use known algorithm with date(1970,1,1). Let's just implement clearly.\n\nEdge: end==start => 0. If end<start return -business_days(end,start). Note if dates equal and end<start impossible. Fine.\n\nRecursion depth 1, but handle by direct: if end < start: return -business_days(end, start). Fine.\n\nImplementation:\n\nfrom datetime import date\n\ndef business_days(start, end):\n    if end < start:\n        return -business_days(end, start)\n    days = (end - start).days\n    weeks, rem = divmod(days, 7)\n    count = weeks * 5\n    # first `rem` days starting at start\n    wd = start.weekday()\n    for i in range(rem):\n        if (wd + i) % 7 < 5:\n            count += 1\n    return count\n\nThat's O(1) (rem ≤ 6). Could avoid loop with small formula but loop constant bound is fine. To be strict O(1), yes.\n\nCould also do count via a helper counting weekdays in [0, n) relative. Fine.\n\nNeed output only code block. No explanation. Include import. Ensure type hints. Use `datetime.date` import as date. Perhaps use `import datetime` and annotate `datetime.date`. Do that.\n\nFinal answer exactly one python code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 89,
+      "gen_tokens": 790,
+      "prompt_tps": 91.82016453348135,
+      "gen_tps": 15.401027531571717,
+      "wall_s": 52.3,
+      "code": "from datetime import date\n\ndef business_days(start: date, end: date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    days = (end - start).days\n    weeks, rem = divmod(days, 7)\n    count = weeks * 5\n    start_weekday = start.weekday()\n    for i in range(rem):\n        if (start_weekday + i) % 7 < 5:\n            count += 1\n    return count\n",
+      "error": null
+    }
+  ]
+}

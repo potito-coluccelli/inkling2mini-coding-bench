@@ -1,0 +1,20 @@
+{
+  "id": "lru_cache",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self._cache = OrderedDict()  # key -> value, ordered from least to most recently used\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key, last=True)\n        return self._cache[key]\n\n    def put(self, key, value):\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key, last=True)\n            return\n        if self.capacity <= 0:\n            return\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n```",
+      "reasoning": "The user wants an LRU cache implementation. Standard approach: OrderedDict from collections, which gives O(1) operations.\n\nRequirements:\n- `__init__(self, capacity: int)`\n- `get(self, key) -> value or -1`\n- `put(self, key, value) -> None`\n- O(1) average for both.\n- get marks key as most recently used\n- put on existing key updates value and marks most recent\n- evict least recently used when over capacity\n\nEdge cases: capacity could be 0? If capacity is 0, then put should not store anything, get should return -1. Handle gracefully.\n\nImplementation:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self._cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key, last=True)\n        return self._cache[key]\n\n    def put(self, key, value):\n        if key in self._cache:\n            self._cache.move_to_end(key, last=True)\n            self._cache[key] = value\n            return\n        if self.capacity <= 0:\n            return\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n```\n\nWait, edge case: value could legitimately be -1. The spec says get returns -1 for missing. So -1 is the sentinel; if a stored value is -1, get returns -1 which is indistinguishable from miss — that's inherent to the spec. Fine.\n\nNote: get marks as most recently used even if... yes.\n\nFor put with existing key: OrderedDict assignment `self._cache[key] = value` doesn't move it; so move_to_end first then update. Good.\n\nAlso capacity 0: put should do nothing and get returns -1. Good.\n\nShould I also handle capacity negative? Treat as 0, which the code does via capacity <= 0.\n\nAlternative: use a doubly-linked list + dict, but OrderedDict is stdlib and O(1). That's the cleanest.\n\nThe instructions say reply with single python code block, no tests or explanations. So just the code block.\n\nLet me write it cleanly.",
+      "finish_reason": "stop",
+      "prompt_tokens": 101,
+      "gen_tokens": 845,
+      "prompt_tps": 116.3763403443357,
+      "gen_tps": 15.840773351059484,
+      "wall_s": 54.2,
+      "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self._cache = OrderedDict()  # key -> value, ordered from least to most recently used\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key, last=True)\n        return self._cache[key]\n\n    def put(self, key, value):\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key, last=True)\n            return\n        if self.capacity <= 0:\n            return\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n",
+      "error": null
+    }
+  ]
+}

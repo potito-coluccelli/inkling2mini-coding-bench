@@ -1,0 +1,20 @@
+{
+  "id": "rle",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef rle_encode(s: str) -> str:\n    parts = []\n    i = 0\n    n = len(s)\n    while i < n:\n        j = i\n        while j < n and s[j] == s[i]:\n            j += 1\n        parts.append(str(j - i))\n        parts.append(s[i])\n        i = j\n    return ''.join(parts)\n\n\ndef rle_decode(s: str) -> str:\n    out = []\n    i = 0\n    n = len(s)\n    while i < n:\n        j = i\n        while j < n and s[j].isdigit():\n            j += 1\n        if j == i:\n            raise ValueError(\"expected a count\")\n        count = int(s[i:j])\n        if count <= 0:\n            raise ValueError(\"invalid count\")\n        if j >= n:\n            raise ValueError(\"count missing character\")\n        ch = s[j]\n        if ch.isdigit():\n            raise ValueError(\"invalid character\")\n        out.append(ch * count)\n        i = j + 1\n    return ''.join(out)\n```",
+      "reasoning": "We need answer code block only. Need devise solution robust.\n\nEncode: iterate runs. Return ''.join(f'{count}{ch}').\n\nDecode: parse string with index i. While i < len: parse digits from i; if no digits raise ValueError; parse number; i advances; if i >= len raise ValueError (count no char); ch=s[i]; if ch.isdigit() raise ValueError? That is character with no count? Hmm input 'a' -> immediately no digits => ValueError. '3a4': after '3a', remaining '4' parse count digits '4', then no char => ValueError. Good. But what about multi-digit character? Character cannot be digit because count digits are digits; if we allow ch digit, then ambiguity and malformed. Since encoded chars never digits, decode should raise if ch is digit. Also empty string? rle_decode('') should return '' presumably; encode returns '' for empty s. That's valid.\n\nShould also consider counts like '0a'? Encoding never produces counts >=1. Malformed? \"rle_decode must invert rle_encode\"—accepting '0a' would decode to '' but not produced by encode. Safer raise ValueError for count == 0? The examples of malformed only mention count no char, char no count, trailing digits. Requiring positive count seems reasonable. Also counts could be huge but fine.\n\nAlso need handle non-digit after digits: ch could be any non-digit; accept. Raise ValueError otherwise.\n\nWrite code block with functions.",
+      "finish_reason": "stop",
+      "prompt_tokens": 141,
+      "gen_tokens": 677,
+      "prompt_tps": 132.7803643267188,
+      "gen_tps": 16.28273259805234,
+      "wall_s": 42.7,
+      "code": "def rle_encode(s: str) -> str:\n    parts = []\n    i = 0\n    n = len(s)\n    while i < n:\n        j = i\n        while j < n and s[j] == s[i]:\n            j += 1\n        parts.append(str(j - i))\n        parts.append(s[i])\n        i = j\n    return ''.join(parts)\n\n\ndef rle_decode(s: str) -> str:\n    out = []\n    i = 0\n    n = len(s)\n    while i < n:\n        j = i\n        while j < n and s[j].isdigit():\n            j += 1\n        if j == i:\n            raise ValueError(\"expected a count\")\n        count = int(s[i:j])\n        if count <= 0:\n            raise ValueError(\"invalid count\")\n        if j >= n:\n            raise ValueError(\"count missing character\")\n        ch = s[j]\n        if ch.isdigit():\n            raise ValueError(\"invalid character\")\n        out.append(ch * count)\n        i = j + 1\n    return ''.join(out)\n",
+      "error": null
+    }
+  ]
+}

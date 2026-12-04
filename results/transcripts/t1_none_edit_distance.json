@@ -1,0 +1,20 @@
+{
+  "id": "edit_distance",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef edit_distance(a: str, b: str) -> int:\n    if len(a) < len(b):\n        a, b = b, a\n    n = len(b)\n    prev = list(range(n + 1))\n    bb = list(b)\n    for i, ca in enumerate(a, 1):\n        curr = [0] * (n + 1)\n        curr[0] = i\n        for j in range(1, n + 1):\n            cost = 0 if ca == bb[j - 1] else 1\n            best = prev[j] + 1          # delete from a\n            v = curr[j - 1] + 1         # insert into a\n            if v < best:\n                best = v\n            v = prev[j - 1] + cost      # substitute/match\n            if v < best:\n                best = v\n            curr[j] = best\n        prev = curr\n    return prev[n]\n```",
+      "reasoning": "The user wants a Levenshtein distance function. Standard DP with O(n*m) space could be 10^6 cells — that's fine time-wise but we can optimize space to O(min(n,m)). 1000x1000 = 10^6 operations, each simple, in Python might be ~0.5-1 second. Should be fine under 2 seconds. Use two-row DP, maybe optimize with min(len(a), len(b)) as inner.\n\nTo speed up, I can use the common optimization: iterate over the shorter string. Also could use difflib? No, implement manually.\n\nA faster pure-Python approach: use lists and local variable references. 10^6 iterations with inner loop should be about 0.3-0.6s. Fine.\n\nLet me write:\n\ndef edit_distance(a, b):\n    if len(a) < len(b):\n        a, b = b, a\n    prev = list(range(len(b)+1))\n    for i, ca in enumerate(a, 1):\n        curr = [i] * (len(b)+1)\n        # optimize using set for char differences? Keep simple.\n        for j, cb in enumerate(b, 1):\n            cost = 0 if ca == cb else 1\n            val = prev[j] + 1  # deletion\n            ins = curr[j-1] + 1  # insertion\n            if ins < val: val = ins\n            sub = prev[j-1] + cost\n            if sub < val: val = sub\n            curr[j] = val\n        prev = curr\n    return prev[len(b)]\n\nCould add a cheap optimization: if lengths differ by more than... no, need exact.\n\nSpeed hack: precompute list(b). Enumerate is fine.\n\nAlternative: use the \"strip\" optimization for common prefix/suffix? Could help average case but not required.\n\nAlso could use bytes and manual loops. Keep clean.\n\nMaybe use a tighter approach with `min`:\n\ncurr[j] = min(prev[j]+1, curr[j-1]+1, prev[j-1] + (ca != cb))\n\nThat's concise. Fine.\n\nReturn int.",
+      "finish_reason": "stop",
+      "prompt_tokens": 54,
+      "gen_tokens": 799,
+      "prompt_tps": 89.9850024995834,
+      "gen_tps": 16.665420240812818,
+      "wall_s": 48.6,
+      "code": "def edit_distance(a: str, b: str) -> int:\n    if len(a) < len(b):\n        a, b = b, a\n    n = len(b)\n    prev = list(range(n + 1))\n    bb = list(b)\n    for i, ca in enumerate(a, 1):\n        curr = [0] * (n + 1)\n        curr[0] = i\n        for j in range(1, n + 1):\n            cost = 0 if ca == bb[j - 1] else 1\n            best = prev[j] + 1          # delete from a\n            v = curr[j - 1] + 1         # insert into a\n            if v < best:\n                best = v\n            v = prev[j - 1] + cost      # substitute/match\n            if v < best:\n                best = v\n            curr[j] = best\n        prev = curr\n    return prev[n]\n",
+      "error": null
+    }
+  ]
+}

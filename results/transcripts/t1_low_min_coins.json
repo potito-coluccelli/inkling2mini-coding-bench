@@ -1,0 +1,20 @@
+{
+  "id": "min_coins",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    coins = [c for c in coins if c > 0]\n    if not coins:\n        return -1\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for c in coins:\n        for i in range(c, amount + 1):\n            if dp[i - c] != INF and dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n    return -1 if dp[amount] == INF else dp[amount]\n```",
+      "reasoning": "We need answer with single python code block only. Need implement min coins. Standard DP. coins list may contain non-positive? problem says positive denomination, but unlimited supply of each positive denomination. We can filter positive. Return -1 if impossible. amount 0 -> 0.\n\nNeed provide complete solution imports included. We can write function.\n\nComplexities fine.\n\nEdge cases: coins empty -> -1 for amount>0, 0 for amount 0. Use dp list size amount+1 initialized to INF, dp[0]=0, loop coins, loop i from coin to amount, if dp[i-coin] != INF: dp[i]=min(dp[i], dp[i-coin]+1). At end return -1 if dp[amount]==INF else dp[amount]. Use amount as size; if amount<0? likely not. Could handle amount<=0 return 0? Spec amount 0 ->0. Negative not specified; return 0? Maybe raise? Just handle amount <0 return -1? Not needed. I'll do if amount <=0: return 0? Hmm negative impossible, but no spec. Keep amount <0 -> -1.\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 60,
+      "gen_tokens": 471,
+      "prompt_tps": 95.87360024543642,
+      "gen_tps": 16.612967898938866,
+      "wall_s": 29.0,
+      "code": "def min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    coins = [c for c in coins if c > 0]\n    if not coins:\n        return -1\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for c in coins:\n        for i in range(c, amount + 1):\n            if dp[i - c] != INF and dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n    return -1 if dp[amount] == INF else dp[amount]\n",
+      "error": null
+    }
+  ]
+}

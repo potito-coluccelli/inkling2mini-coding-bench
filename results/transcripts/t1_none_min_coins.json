@@ -1,0 +1,20 @@
+{
+  "id": "min_coins",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    coins = [c for c in coins if c > 0]\n    if amount == 0:\n        return 0\n    if not coins:\n        return -1\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        best = INF\n        for c in coins:\n            if c > i:\n                continue\n            prev = dp[i - c]\n            if prev != INF and prev + 1 < best:\n                best = prev + 1\n        dp[i] = best\n    return dp[amount] if dp[amount] != INF else -1\n```",
+      "reasoning": "We need answer code only single python block. Need craft solution. Use DP. Complexity O(amount*len(coins)). Edge cases: coins possibly non-positive? Problem says positive denomination but we can filter positive. amount negative? likely nonnegative. Return -1. Use min. For amount 0 return 0. Standard dp = [inf]*(amount+1), dp[0]=0; for i in 1..amount: min over c: if i-c>=0 and dp[i-c]!=inf: dp[i]=min(dp[i], dp[i-c]+1). At end dp[amount] if inf else -1. Since coin could be > amount? Constraints fine. Use local variables for speed. Ensure type list[int]. No extra text.\n\nNeed final only code block. No explanation.",
+      "finish_reason": "stop",
+      "prompt_tokens": 60,
+      "gen_tokens": 415,
+      "prompt_tps": 90.78982609208812,
+      "gen_tps": 16.546124420061336,
+      "wall_s": 25.8,
+      "code": "def min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    coins = [c for c in coins if c > 0]\n    if amount == 0:\n        return 0\n    if not coins:\n        return -1\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        best = INF\n        for c in coins:\n            if c > i:\n                continue\n            prev = dp[i - c]\n            if prev != INF and prev + 1 < best:\n                best = prev + 1\n        dp[i] = best\n    return dp[amount] if dp[amount] != INF else -1\n",
+      "error": null
+    }
+  ]
+}

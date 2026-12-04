@@ -1,0 +1,50 @@
+{
+  "effort": "high",
+  "n": 8,
+  "fixed": 8,
+  "explanation_kw": 7,
+  "gen_tokens": 9160,
+  "wall_s": 293,
+  "per_case": {
+    "binary_search": {
+      "fixed": true,
+      "expl_kw": false,
+      "explanation": "Root cause: The loop condition `lo < hi` stops before checking the single remaining candidate, so a target at the last index is missed."
+    },
+    "mutable_default": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause:\nThe default argument `[]` is created once at function definition time and shared across calls, so previously appended tags persist between invocations."
+    },
+    "async_race": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause:\nAll increments read `self.value` before the `await`, so they all read 0 and then overwrite it with `1`. The read-modify-write is not atomic across the `await asyncio.sleep(0)`."
+    },
+    "sql_injection": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause:\nThe `name` is interpolated directly into the SQL string with an f-string, so the apostrophe in `O'Brien` terminates the string literal (SQL syntax error / failed match). The fix is to keep the SQL fixed and bind the value as a parameter."
+    },
+    "utf8_truncate": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: it slices the UTF-8 byte sequence and then decodes, which can cut a multi-byte character in half (raising `UnicodeDecodeError` or dropping bytes). It should only keep whole characters whose UTF-8 bytes fit within `max_bytes`."
+    },
+    "late_binding": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: the lambdas capture the loop variable `i` by reference rather than binding its value at creation time, so all of them end up using the final `i`."
+    },
+    "split_bill": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: it computes one rounded average and repeats it `n` times, so any leftover penny/cent from `total / n` is silently dropped (100/3 -> 33.33 x 3 = 99.99, not 100.00). The remainder must be distributed one cent at a time."
+    },
+    "generator_twice": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: `values` is an iterator/generator that is fully consumed by the first `for` loop, so the later `sum((v - mean) ** 2 for v in values)` iterates over an exhausted iterable and produces variance `0`. Materialize the iterable once (e.g., into a list) and reuse that for both the mean and the variance."
+    }
+  }
+}

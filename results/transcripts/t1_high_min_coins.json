@@ -1,0 +1,20 @@
+{
+  "id": "min_coins",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    denominations = {c for c in coins if c > 0}\n    if not denominations:\n        return -1\n\n    INF = amount + 1\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n\n    for c in denominations:\n        for i in range(c, amount + 1):\n            if dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n\n    return dp[amount] if dp[amount] <= amount else -1\n```",
+      "reasoning": "We need to write min_coins(coins: list[int], amount: int) -> int. Standard DP. Consider edge cases: coins may contain non-positive denominations; the spec says positive denomination, but \"unlimited supply of each positive denomination\" - perhaps filter out non-positive or duplicates. Amount 0 -> 0. Return -1 if impossible.\n\nDP: dp = [0]; but standard: dp[0]=0, dp[i]=inf for i>0. For each coin (positive unique), for i from coin to amount: dp[i] = min(dp[i], dp[i-coin]+1). Return dp[amount] if finite else -1.\n\nEdge: amount could be negative? Not specified; assume non-negative. Could return -1 for negative amount? Maybe just handle amount < 0 -> -1. Actually spec: amount 0 -> 0. Negative doesn't make sense; return -1.\n\nComplexity fine.\n\nCode:\n\n```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    coins = {c for c in coins if c > 0}\n    if not coins:\n        return -1\n    INF = amount + 1\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for c in coins:\n        for i in range(c, amount + 1):\n            if dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n    return dp[amount] if dp[amount] <= amount else -1\n```\n\nINF = amount + 1 ensures any reachable value <= amount. Fine.\n\nShould imports be included? Not needed. Just code block, no explanation.",
+      "finish_reason": "stop",
+      "prompt_tokens": 60,
+      "gen_tokens": 647,
+      "prompt_tps": 89.21508567622061,
+      "gen_tps": 15.546010294539139,
+      "wall_s": 42.3,
+      "code": "def min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    denominations = {c for c in coins if c > 0}\n    if not denominations:\n        return -1\n\n    INF = amount + 1\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n\n    for c in denominations:\n        for i in range(c, amount + 1):\n            if dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n\n    return dp[amount] if dp[amount] <= amount else -1\n",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "spiral",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef spiral(matrix: list[list[int]]) -> list[int]:\n    if not matrix or not matrix[0]:\n        return []\n\n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n\n    while top <= bottom and left <= right:\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n        top += 1\n\n        for row in range(top, bottom + 1):\n            result.append(matrix[row][right])\n        right -= 1\n\n        if top <= bottom:\n            for col in range(right, left - 1, -1):\n                result.append(matrix[bottom][col])\n            bottom -= 1\n\n        if left <= right:\n            for row in range(bottom, top - 1, -1):\n                result.append(matrix[row][left])\n            left += 1\n\n    return result\n```",
+      "reasoning": "We need answer with exactly one python code block, no other text. Need implement function spiral(matrix). Need ensure handles empty matrix including [] and [[]]. Let's craft robust implementation.\n\nApproach: if not matrix or not matrix[0]: return []. Use standard two pointers. Iterate while top<=bottom and left<=right. Traverse top row left->right add, top+=1; right col top->bottom add if still valid, right-=1; bottom row right->left if not invalid, bottom-=1; left col bottom->top if valid, left+=1. Return result.\n\nCareful when matrix may have empty inner rows? Typically matrix list of lists; handle row lengths varying? Problem doesn't specify; could handle by iterating but safe? Standard spiral with rectangular matrix assumes rectangular. Could make general? The requirement: non-square, single-row, single-column, empty matrices. We can assume rectangular. But maybe empty inner rows like [ [], [1] ]? Not required. Could guard using rows if needed. Simpler standard.\n\nImplementation detail:\n\ndef spiral(matrix):\n    result=[]\n    if not matrix:\n        return result\n    # filter? If matrix[0] empty but other rows non-empty? Could handle generic by bounding. Use standard indices but check row existence.\n    top=0; bottom=len(matrix)-1; left=0; right=max((len(row) for row in matrix), default=0)-1\n    But that mixes. Simpler: if not matrix or not matrix[0]: return []\n    standard.\n\nSingle-row: top=bottom; loop traverses top row, then bottom row loop skipped because top>bottom? Let's check: after top row, top+=1, top>bottom, inner conditions: right col: while top<=bottom false. bottom row: if top<=bottom false. left col false. Return. Good.\n\nSingle-column: top row traverses one element, top+=1; right col: top<=bottom true, iterate col right=left, add remaining, right-=1 (now left>right). bottom row skipped (top<=bottom but after right decrement: condition while top<=bottom and left<=right false). left col false. Good.\n\nEdge: matrix=[] -> return []; matrix=[[]] -> matrix truthy, matrix[0] empty -> return []. Good.\n\nUse list() copy? Just append.\n\nNeed exactly one python code block. No explanation.",
+      "finish_reason": "stop",
+      "prompt_tokens": 62,
+      "gen_tokens": 829,
+      "prompt_tps": 95.90842292520689,
+      "gen_tps": 18.568371806080265,
+      "wall_s": 45.3,
+      "code": "def spiral(matrix: list[list[int]]) -> list[int]:\n    if not matrix or not matrix[0]:\n        return []\n\n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n\n    while top <= bottom and left <= right:\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n        top += 1\n\n        for row in range(top, bottom + 1):\n            result.append(matrix[row][right])\n        right -= 1\n\n        if top <= bottom:\n            for col in range(right, left - 1, -1):\n                result.append(matrix[bottom][col])\n            bottom -= 1\n\n        if left <= right:\n            for row in range(bottom, top - 1, -1):\n                result.append(matrix[row][left])\n            left += 1\n\n    return result\n",
+      "error": null
+    }
+  ]
+}

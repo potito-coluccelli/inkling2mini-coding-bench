@@ -1,0 +1,16 @@
+{
+  "id": "late_binding",
+  "fixed": true,
+  "explanation_kw": true,
+  "explanation": "Root cause: the lambdas capture the loop variable `i` by reference rather than binding its value at creation time, so all of them end up using the final `i`.",
+  "error": null,
+  "content": "Root cause: the lambdas capture the loop variable `i` by reference rather than binding its value at creation time, so all of them end up using the final `i`.\n\n```python\ndef make_multipliers(n):\n    \"\"\"Return [f0, f1, ..., f(n-1)] where fi(x) == i * x.\"\"\"\n    return [lambda x, i=i: i * x for i in range(n)]\n```",
+  "reasoning": "The user wants a concise answer: root cause in 1-3 sentences under \"Root cause:\", then fixed code in single python block.\n\nThe bug: classic closure late binding. List comprehension creates lambdas capturing loop variable i; by the time they are called, i is n (3), so all return 3*x? Wait range(3): i values 0,1,2. After loop, i=2. So each lambda returns 2*x. Test expects [0,10,20] for x=10 -> f0=0, f1=10, f2=20. Actually f(10) for each with i=2 gives [20,20,20], not [0,10,20]. Root cause: closures capture variable i by reference, not value; all lambdas bind to same i. Fix with default argument: lambda x, i=i: i * x. Also could use functools.partial, but keep signature.\n\nNeed complete fixed code same function/class names and signatures. Code:\ndef make_multipliers(n):\n    \"\"\"Return [f0, f1, ..., f(n-1)] where fi(x) == i * x.\"\"\"\n    return [lambda x, i=i: i * x for i in range(n)]\n\nNeed mention root cause only 1-3 sentences. Ensure no extra? They ask then give complete fixed code in single block. We can include heading and code. Good.\n\nNo need for more. Final answer.",
+  "finish_reason": "stop",
+  "prompt_tokens": 177,
+  "gen_tokens": 449,
+  "prompt_tps": 131.0945058070422,
+  "gen_tps": 15.54738777857327,
+  "wall_s": 30.2,
+  "code": "def make_multipliers(n):\n    \"\"\"Return [f0, f1, ..., f(n-1)] where fi(x) == i * x.\"\"\"\n    return [lambda x, i=i: i * x for i in range(n)]\n"
+}

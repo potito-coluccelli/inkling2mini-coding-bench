@@ -1,0 +1,114 @@
+{
+  "effort": "high",
+  "n": 20,
+  "pass1": 19,
+  "pass2": 20,
+  "gen_tokens": 40032,
+  "first_attempt_tokens": [
+    1205,
+    554,
+    2398,
+    473,
+    845,
+    2347,
+    5553,
+    1250,
+    2408,
+    4937,
+    821,
+    2193,
+    550,
+    980,
+    5382,
+    2544,
+    790,
+    647,
+    446,
+    2025
+  ],
+  "truncated": 0,
+  "wall_s": 1279,
+  "jobs": 2,
+  "per_problem": {
+    "int_to_roman": {
+      "pass1": true,
+      "pass2": true
+    },
+    "merge_intervals": {
+      "pass1": true,
+      "pass2": true
+    },
+    "parse_duration": {
+      "pass1": true,
+      "pass2": true
+    },
+    "word_wrap": {
+      "pass1": true,
+      "pass2": true
+    },
+    "lru_cache": {
+      "pass1": true,
+      "pass2": true
+    },
+    "eval_rpn": {
+      "pass1": true,
+      "pass2": true
+    },
+    "longest_palindrome": {
+      "pass1": true,
+      "pass2": true
+    },
+    "topo_sort": {
+      "pass1": true,
+      "pass2": true
+    },
+    "flatten_dict": {
+      "pass1": true,
+      "pass2": true
+    },
+    "calc": {
+      "pass1": true,
+      "pass2": true
+    },
+    "edit_distance": {
+      "pass1": true,
+      "pass2": true
+    },
+    "rle": {
+      "pass1": true,
+      "pass2": true
+    },
+    "next_permutation": {
+      "pass1": true,
+      "pass2": true
+    },
+    "count_islands": {
+      "pass1": true,
+      "pass2": true
+    },
+    "semver_compare": {
+      "pass1": false,
+      "pass2": true
+    },
+    "csv_line": {
+      "pass1": true,
+      "pass2": true
+    },
+    "business_days": {
+      "pass1": true,
+      "pass2": true
+    },
+    "min_coins": {
+      "pass1": true,
+      "pass2": true
+    },
+    "group_anagrams": {
+      "pass1": true,
+      "pass2": true
+    },
+    "spiral": {
+      "pass1": true,
+      "pass2": true
+    }
+  }
+}

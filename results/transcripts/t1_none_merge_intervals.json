@@ -1,0 +1,20 @@
+{
+  "id": "merge_intervals",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted((list(interval) for interval in intervals), key=lambda x: (x[0], x[1]))\n\n    merged = []\n    current_start, current_end = sorted_intervals[0]\n\n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            if end > current_end:\n                current_end = end\n        else:\n            merged.append([current_start, current_end])\n            current_start, current_end = start, end\n\n    merged.append([current_start, current_end])\n    return merged\n```",
+      "reasoning": "We need answer with single python code block, complete solution. Need be careful: tool output must be only code block? User asks write function. System says reply with single python code block containing complete solution imports included. No tests/explanations. So final only code block.\n\nNeed implement merge_intervals. Input list[list[int]]. Don't mutate input. Sort by start. Need account equal starts maybe by end. Copy intervals maybe.\n\nAlgorithm:\ndef merge_intervals(intervals):\n    if not intervals: return []\n    iv = sorted((list(iv) for iv in intervals), key=lambda x:(x[0], x[1])) # don't mutate original; sorting original list would mutate. generator with list copies avoids mutating originals.\n    merged=[]\n    cs,ce=iv[0]\n    for s,e in iv[1:]:\n        if s <= ce: # touching inclusive\n            if e>ce: ce=e\n        else:\n            merged.append([cs,ce]); cs,ce=s,e\n    merged.append([cs,ce])\n    return merged\n\nNeed consider intervals maybe invalid s>e? Not specified. Could assume valid. If invalid, maybe still works? Not needed. Output sorted by start. Return new list of lists.\n\nNeed include from typing import? Signature list[list[int]] works py3.9+. Fine.\n\nFinal exactly code block. No other text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 145,
+      "gen_tokens": 541,
+      "prompt_tps": 84.32561317805789,
+      "gen_tps": 16.830924017728574,
+      "wall_s": 34.0,
+      "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted((list(interval) for interval in intervals), key=lambda x: (x[0], x[1]))\n\n    merged = []\n    current_start, current_end = sorted_intervals[0]\n\n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            if end > current_end:\n                current_end = end\n        else:\n            merged.append([current_start, current_end])\n            current_start, current_end = start, end\n\n    merged.append([current_start, current_end])\n    return merged\n",
+      "error": null
+    }
+  ]
+}

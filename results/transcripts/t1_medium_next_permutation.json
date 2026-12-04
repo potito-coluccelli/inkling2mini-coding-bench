@@ -1,0 +1,20 @@
+{
+  "id": "next_permutation",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef next_permutation(nums: list[int]) -> list[int]:\n    result = list(nums)\n    n = len(result)\n    if n < 2:\n        return sorted(result)\n\n    pivot = -1\n    for i in range(n - 2, -1, -1):\n        if result[i] < result[i + 1]:\n            pivot = i\n            break\n\n    if pivot == -1:\n        return sorted(result)\n\n    for j in range(n - 1, pivot, -1):\n        if result[j] > result[pivot]:\n            result[pivot], result[j] = result[j], result[pivot]\n            break\n\n    result[pivot + 1:] = reversed(result[pivot + 1:])\n    return result\n```",
+      "reasoning": "We need answer with a single python code block only. Need think through solution. Requirements: next_permutation(nums: list[int]) -> list[int] returning new list. Handle duplicates and empty lists.\n\nStandard algorithm for duplicate-inclusive:\n- copy nums\n- if len < 2 return sorted(nums) (empty -> [], single -> same sorted)\n- find pivot i from end: first i such that nums[i] < nums[i+1]\n- if none: return sorted(nums) (ascending)\n- find j from end: first j such that nums[j] > nums[i]\n- swap i,j\n- reverse suffix i+1..end\n- return new list\n\nNeed ensure new list not mutate input (we copy). Edge: empty list -> []. Duplicates handled by \"greater\" (strict) searches.\n\nReturn only code block. No explanations. Include type hints.",
+      "finish_reason": "stop",
+      "prompt_tokens": 62,
+      "gen_tokens": 420,
+      "prompt_tps": 95.877573616966,
+      "gen_tps": 16.574393313913472,
+      "wall_s": 26.0,
+      "code": "def next_permutation(nums: list[int]) -> list[int]:\n    result = list(nums)\n    n = len(result)\n    if n < 2:\n        return sorted(result)\n\n    pivot = -1\n    for i in range(n - 2, -1, -1):\n        if result[i] < result[i + 1]:\n            pivot = i\n            break\n\n    if pivot == -1:\n        return sorted(result)\n\n    for j in range(n - 1, pivot, -1):\n        if result[j] > result[pivot]:\n            result[pivot], result[j] = result[j], result[pivot]\n            break\n\n    result[pivot + 1:] = reversed(result[pivot + 1:])\n    return result\n",
+      "error": null
+    }
+  ]
+}

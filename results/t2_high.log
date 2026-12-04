@@ -1,0 +1,9 @@
+binary_search    fixed=True  expl_kw=False tokens=1028 wall=64.7s
+mutable_default  fixed=True  expl_kw=True  tokens=1141 wall=73.2s
+sql_injection    fixed=True  expl_kw=True  tokens=579 wall=37.2s
+utf8_truncate    fixed=True  expl_kw=True  tokens=1401 wall=88.1s
+async_race       fixed=True  expl_kw=True  tokens=2344 wall=150.7s
+late_binding     fixed=True  expl_kw=True  tokens=449 wall=30.2s
+generator_twice  fixed=True  expl_kw=True  tokens=921 wall=57.4s
+split_bill       fixed=True  expl_kw=True  tokens=1297 wall=77.6s
+{"effort": "high", "n": 8, "fixed": 8, "explanation_kw": 7, "gen_tokens": 9160, "wall_s": 293}
