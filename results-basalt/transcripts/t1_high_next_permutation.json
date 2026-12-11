@@ -1,0 +1,20 @@
+{
+  "id": "next_permutation",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef next_permutation(nums: list[int]) -> list[int]:\n    arr = list(nums)\n    n = len(arr)\n    if n < 2:\n        return arr\n\n    # Find the largest i such that arr[i] < arr[i + 1]\n    i = n - 2\n    while i >= 0 and arr[i] >= arr[i + 1]:\n        i -= 1\n\n    # No such i: array is in non-increasing order -> wrap to ascending\n    if i < 0:\n        arr.reverse()\n        return arr\n\n    # Find the largest j > i with arr[j] > arr[i]\n    j = n - 1\n    while arr[j] <= arr[i]:\n        j -= 1\n\n    arr[i], arr[j] = arr[j], arr[i]\n    arr[i + 1:] = arr[i + 1:][::-1]\n    return arr\n```",
+      "reasoning": "The user wants next_permutation. Handle duplicates and empty lists.\n\nStandard algorithm:\n- Find largest i such that nums[i] < nums[i+1].\n- If none, reverse nums (or return sorted ascending — since after last permutation, i.e., descending, sorting ascending gives first permutation).\n- Else find largest j > i such that nums[j] > nums[i], swap, then reverse segment from i+1.\n\nEmpty list returns empty list.\n\nLet me write the code carefully.\n\n```python\ndef next_permutation(nums: list[int]) -> list[int]:\n    arr = list(nums)\n    n = len(arr)\n    if n < 2:\n        return arr\n    i = n - 2\n    while i >= 0 and arr[i] >= arr[i + 1]:\n        i -= 1\n    if i < 0:\n        arr.reverse()\n        return arr\n    j = n - 1\n    while arr[j] <= arr[i]:\n        j -= 1\n    arr[i], arr[j] = arr[j], arr[i]\n    arr[i + 1:] = arr[i + 1:][::-1]\n    return arr\n```\n\nWait, if i < 0, the array is in non-increasing order, so next permutation is ascending sorted. Reversing descending gives ascending; but if duplicates and the array is non-increasing, reverse gives ascending sorted. Yes.\n\nEdge case: i >= 0 but j could... j starts at n-1, arr[j] > arr[i] since arr[i] < arr[i+1] <= arr[j] for j >= i+1? Actually arr[i+1..n-1] could be anything, but arr[j] must be > arr[i] because arr[i+1] > arr[i] and j >= i+1. Actually since arr[i] < arr[i+1], j starts at n-1 and decreases until arr[j] > arr[i]; j=i+1 works at latest. Fine.\n\nReverse the suffix [i+1:]. That gives the smallest arrangement greater than prefix. Correct.\n\nHandle duplicates: standard algorithm does.\n\nReturn new list. Good.\n\nThe response should be a single python code block, no explanations.",
+      "finish_reason": "stop",
+      "prompt_tokens": 123,
+      "gen_tokens": 801,
+      "prompt_tps": 307500.0,
+      "gen_tps": 25.3,
+      "wall_s": 31.8,
+      "code": "def next_permutation(nums: list[int]) -> list[int]:\n    arr = list(nums)\n    n = len(arr)\n    if n < 2:\n        return arr\n\n    # Find the largest i such that arr[i] < arr[i + 1]\n    i = n - 2\n    while i >= 0 and arr[i] >= arr[i + 1]:\n        i -= 1\n\n    # No such i: array is in non-increasing order -> wrap to ascending\n    if i < 0:\n        arr.reverse()\n        return arr\n\n    # Find the largest j > i with arr[j] > arr[i]\n    j = n - 1\n    while arr[j] <= arr[i]:\n        j -= 1\n\n    arr[i], arr[j] = arr[j], arr[i]\n    arr[i + 1:] = arr[i + 1:][::-1]\n    return arr\n",
+      "error": null
+    }
+  ]
+}

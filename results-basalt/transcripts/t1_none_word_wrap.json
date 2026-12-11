@@ -1,0 +1,20 @@
+{
+  "id": "word_wrap",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef word_wrap(text: str, width: int) -> list[str]:\n    lines = []\n    current = ''\n    for word in text.split():\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current += ' ' + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n```",
+      "reasoning": "We need answer code block only. Need reason details. Need ensure function greedy word wrap. Words separated by any whitespace. Split on whitespace via text.split(). Then accumulate lines with single spaces. If width? width could be 0 or negative? Need handle. Greedy: for word in words: candidate = word if line empty else line + ' ' + word. If len(candidate) <= width or line empty: line = candidate (if line empty and word longer than width, it goes own line unbroken: candidate = word, len > width but line empty, assign). Else: append line, line = word. At end append line if nonempty. Need empty text returns [].\n\nEdge: width negative: any word goes own line unbroken because line empty assigns regardless. That's consistent except that lines must not exceed width except long word unbroken; with negative width, words with len <= width impossible (len>=1 > width) so all words alone. Good.\n\nNeed code block only. Maybe include docstring? Fine.\n\nNeed think if greedy means line accumulation until next word doesn't fit. Yes.\n\nImplementation:\n\ndef word_wrap(text, width):\n    lines=[]\n    current=''\n    for word in text.split():\n        if not current:\n            current=word\n        elif len(current)+1+len(word) <= width:\n            current += ' ' + word\n        else:\n            lines.append(current)\n            current=word\n    if current:\n        lines.append(current)\n    return lines\n\nNote when current empty and word long, assigned. Good. However if width is 0 and word length 1, current empty current=word; next word: len(current)+1+len(word) <= 0 false, append current. Good.\n\nIf current empty but could be falsy while current == '' only. Fine.\n\nPotential subtle: should a line exactly width allowed. Yes <=.\n\nOutput exactly one python code block no explanations.",
+      "finish_reason": "stop",
+      "prompt_tokens": 138,
+      "gen_tokens": 580,
+      "prompt_tps": 85.9,
+      "gen_tps": 26.1,
+      "wall_s": 23.9,
+      "code": "def word_wrap(text: str, width: int) -> list[str]:\n    lines = []\n    current = ''\n    for word in text.split():\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current += ' ' + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n",
+      "error": null
+    }
+  ]
+}

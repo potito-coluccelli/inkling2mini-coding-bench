@@ -1,0 +1,20 @@
+{
+  "id": "word_wrap",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef word_wrap(text: str, width: int) -> list[str]:\n    lines = []\n    current = \"\"\n    for word in text.split():\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current = current + \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n```",
+      "reasoning": "We need answer with single python code block, no explanation. Need craft function greedy word wrapping.\n\nRequirements:\n- words separated by any whitespace\n- lines contain words joined by single spaces, must not exceed width characters\n- except word longer than width goes on its own line unbroken\n- Empty/whitespace-only text returns []\n\nGreedy: split text by whitespace. For each word, if current line empty: if word fits (len(word) <= width) add. Else current = word (unbroken). Else if len(current) + 1 + len(word) <= width: add. Else: emit current, current = word.\n\nBut edge: word longer than width when current line nonempty: emit current, then current=word (unbroken). At end, if current nonempty emit.\n\nWhat about width <= 0? Probably assume positive. Could handle width<=0: each word own line? Greedy: with width 0, any word doesn't fit except empty; but words are nonempty. Splitting on whitespace cannot yield empty words. If width=0, len(current)+1+len(word) <=0 false, emit current... For empty current, word length > 0 > width, so current=word; at end emit. Result: one word per line. That's reasonable behavior.\n\nImplement with text.split() which splits on any whitespace and removes empty strings. Then iterate.\n\nCode:\n\ndef word_wrap(text: str, width: int) -> list[str]:\n    lines = []\n    current = \"\"\n    for word in text.split():\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current += \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n\nCheck: word longer than width: when current empty, current=word; at end or when next word arrives, emit. It goes on its own line unbroken — yes, because current is only the word, then next word triggers else (len(current)+1+len(word) > width since len(current)>width) → emit word, current=next word. Correct.\n\nEdge: word exactly width: fits. Line with single word length == width ok.\n\nShould import nothing. Provide only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 140,
+      "gen_tokens": 683,
+      "prompt_tps": 86.6,
+      "gen_tps": 27.3,
+      "wall_s": 26.8,
+      "code": "def word_wrap(text: str, width: int) -> list[str]:\n    lines = []\n    current = \"\"\n    for word in text.split():\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current = current + \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n",
+      "error": null
+    }
+  ]
+}

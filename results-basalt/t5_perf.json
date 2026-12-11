@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "prefill",
+    "funcs": 25,
+    "rep": 0,
+    "prompt_tokens": 1226,
+    "prompt_tps": 653.2,
+    "gen_tps": 39.5,
+    "wall_s": 3.8
+  },
+  {
+    "kind": "prefill",
+    "funcs": 25,
+    "rep": 1,
+    "prompt_tokens": 1226,
+    "prompt_tps": 666.8,
+    "gen_tps": 41.4,
+    "wall_s": 3.4
+  },
+  {
+    "kind": "prefill",
+    "funcs": 200,
+    "rep": 0,
+    "prompt_tokens": 9626,
+    "prompt_tps": 1478.3,
+    "gen_tps": 47.0,
+    "wall_s": 7.9
+  },
+  {
+    "kind": "prefill",
+    "funcs": 200,
+    "rep": 1,
+    "prompt_tokens": 9626,
+    "prompt_tps": 1479.4,
+    "gen_tps": 50.0,
+    "wall_s": 7.8
+  },
+  {
+    "kind": "prefill",
+    "funcs": 600,
+    "rep": 0,
+    "prompt_tokens": 28826,
+    "prompt_tps": 1546.1,
+    "gen_tps": 44.8,
+    "wall_s": 20.1
+  },
+  {
+    "kind": "prefill",
+    "funcs": 600,
+    "rep": 1,
+    "prompt_tokens": 28826,
+    "prompt_tps": 1546.2,
+    "gen_tps": 49.4,
+    "wall_s": 20.0
+  },
+  {
+    "kind": "decode",
+    "rep": 0,
+    "gen_tokens": 1500,
+    "gen_tps": 48.7,
+    "wall_s": 30.9
+  },
+  {
+    "kind": "decode",
+    "rep": 1,
+    "gen_tokens": 1500,
+    "gen_tps": 52.4,
+    "wall_s": 28.7
+  },
+  {
+    "kind": "parallel_2",
+    "gen_tokens": 1600,
+    "per_request_tps": [
+      24.9,
+      26.6
+    ],
+    "aggregate_tps": 49.8,
+    "wall_s": 32.1
+  },
+  {
+    "kind": "parallel_4",
+    "gen_tokens": 3200,
+    "per_request_tps": [
+      14.4,
+      14.6,
+      14.2,
+      15.6
+    ],
+    "aggregate_tps": 56.7,
+    "wall_s": 56.5
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "funcs": 25,
+    "prompt_tokens": 1226,
+    "gen_tokens": 73,
+    "wall_s": 3.6,
+    "found": true,
+    "answer": "compute_9 731942"
+  },
+  {
+    "funcs": 200,
+    "prompt_tokens": 9626,
+    "gen_tokens": 106,
+    "wall_s": 9.2,
+    "found": true,
+    "answer": "compute_74 731942"
+  },
+  {
+    "funcs": 600,
+    "prompt_tokens": 28826,
+    "gen_tokens": 102,
+    "wall_s": 21.3,
+    "found": true,
+    "answer": "compute_222 731942"
+  }
+]

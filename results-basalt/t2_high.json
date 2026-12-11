@@ -1,0 +1,50 @@
+{
+  "effort": "high",
+  "n": 8,
+  "fixed": 8,
+  "explanation_kw": 8,
+  "gen_tokens": 10226,
+  "wall_s": 222,
+  "per_case": {
+    "binary_search": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: the binary search loop uses `lo < hi`, so it skips the final single-element range `lo == hi`; for a target in the last element, the index is never checked."
+    },
+    "mutable_default": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: The default `tags=[]` is created once at function definition time and shared across every call, so `tags.append(tag)` mutates that same list. The first call leaves `\"a\"` in the default, making the second call return `[\"a\", \"b\"]` instead of `[\"b\"]`."
+    },
+    "async_race": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause:\nEach `increment` task reads `self.value` into a snapshot, yields at `await asyncio.sleep(0)`, then writes `snapshot + 1`. All tasks read the same stale value, so the read-modify-write is not atomic and most updates are overwritten (value ends at 1, not 100)."
+    },
+    "sql_injection": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: `find_user` interpolates `name` directly into the SQL string with an f-string, so the apostrophe in `O'Brien` terminates the SQL string literal and produces invalid SQL (and it is also vulnerable to SQL injection in general). It should use a parameterized query instead."
+    },
+    "utf8_truncate": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: It truncates the encoded byte string, which can cut a multi-byte UTF-8 character in half and then fails on decode (and even when it doesn't raise, it can accept a byte prefix that doesn't correspond to whole characters). It should advance character by character and only keep characters whose UTF-8 encoding still fits within `max_bytes`."
+    },
+    "late_binding": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: All lambdas capture the same loop variable `i` by reference, so by the time they are called `i` is `n - 1` and every function returns `(n - 1) * x` instead of `i * x`. The fix is to bind `i` at creation time with a default argument."
+    },
+    "split_bill": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: The code computes one rounded per-person share and repeats it, so rounding leftover cents are discarded and the list need not sum to `total` (e.g. `33.33 * 3 == 99.99`)."
+    },
+    "generator_twice": {
+      "fixed": true,
+      "expl_kw": true,
+      "explanation": "Root cause: the iterable is consumed by the first `for` loop, so computing the variance from `values` afterward iterates an already-exhausted generator and yields zero deviations. Fix by materializing the iterable once (e.g. into a list) before processing it."
+    }
+  }
+}

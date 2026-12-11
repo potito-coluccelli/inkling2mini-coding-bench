@@ -1,0 +1,20 @@
+{
+  "id": "edit_distance",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef edit_distance(a: str, b: str) -> int:\n    if len(a) < len(b):\n        a, b = b, a\n    m = len(b)\n    prev = list(range(m + 1))\n    for i, ca in enumerate(a, 1):\n        curr = [0] * (m + 1)\n        curr[0] = i\n        for j, cb in enumerate(b, 1):\n            cost = 0 if ca == cb else 1\n            # deletion (a char removed), insertion (b char added), substitution\n            val = prev[j] + 1\n            tmp = curr[j - 1] + 1\n            if tmp < val:\n                val = tmp\n            tmp = prev[j - 1] + cost\n            if tmp < val:\n                val = tmp\n            curr[j] = val\n        prev = curr\n    return prev[m]\n```",
+      "reasoning": "We need answer code block only. Need compute Levenshtein. Simple DP O(mn) with memory optimization. 1000x1000 = 1e6 operations fine in Python under 2 sec likely. Use list of ints.\n\nNeed provide complete solution imports included. Just code block.\n\nImplement:\n\ndef edit_distance(a,b):\n    if len(a)<len(b): swap to minimize? Standard DP with rows = len(b)+1, prev/curr. If a shorter, swap so b longer? Either fine. O(min*max). Use:\n\nif len(a) < len(b): a,b=b,a? Actually we want DP over b as columns; columns = len(b)+1. Minimize len(b) by making b the shorter string. So if len(a) < len(b): swap.\n\ndp = list(range(len(b)+1))\nfor i, ca in enumerate(a,1):\n    prev_diag = dp[0]\n    dp[0] = i\n    for j, cb in enumerate(b,1):\n        temp = dp[j]\n        if ca == cb:\n            dp[j] = prev_diag\n        else:\n            dp[j] = 1 + min(dp[j], dp[j-1], prev_diag) # delete? Let's define dp[j] = min cost a[:i] to b[:j-1]? standard: dp[j] = min(dp[j]+1 (delete in a? ), dp[j-1]+1, diag+cost). dp[j] old = cost a[:i] vs b[:j-1]? Let's recall.\n\nStandard: previous row prev[j] = d(a[:i-1], b[:j]). current curr[j] = d(a[:i], b[:j]). curr[j] = min(prev[j]+1 (delete a char), curr[j-1]+1 (insert), prev[j-1]+ (0 if match else 1) (substitute)). With in-place: prev_diag = dp[j-1] before update; dp[j-1] already updated to curr[j-1]. So:\n\nfor j in 1..m:\n    old = dp[j] # prev[j]\n    if ca == cb: val = dp[j-1]... wait prev[j-1] saved as diag before dp[j-1] was updated in previous iteration. Hmm in-place: at iteration j, dp[j-1] holds curr[j-1] (already updated). prev[j-1] is needed for substitution; save it before? At j=1, dp[0] updated to i (curr[0]), but prev[0] = i-1. Problem. Standard in-place uses left = dp[j-1] which after update equals curr[j-1], but substitution needs prev[j-1]. So track diag = dp[j-1] before processing j? At j, dp[j-1] has been updated to curr[j-1] already. So instead store prev row? Simpler: keep full 2 rows. Memory fine (1001 ints). Do two rows.\n\nprev = list(range(m+1))\nfor i,ca in enumerate(a,1):\n    curr=[0]*(m+1)\n    curr[0]=i\n    for j,cb in enumerate(b,1):\n        cost = 0 if ca==cb else 1\n        curr[j]=min(prev[j]+1, curr[j-1]+1, prev[j-1]+cost)\n    prev=curr\nreturn prev[m]\n\nFine. Maybe micro-opt local variables.\n\nResponse only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 115,
+      "gen_tokens": 1164,
+      "prompt_tps": 287500.0,
+      "gen_tps": 25.2,
+      "wall_s": 46.4,
+      "code": "def edit_distance(a: str, b: str) -> int:\n    if len(a) < len(b):\n        a, b = b, a\n    m = len(b)\n    prev = list(range(m + 1))\n    for i, ca in enumerate(a, 1):\n        curr = [0] * (m + 1)\n        curr[0] = i\n        for j, cb in enumerate(b, 1):\n            cost = 0 if ca == cb else 1\n            # deletion (a char removed), insertion (b char added), substitution\n            val = prev[j] + 1\n            tmp = curr[j - 1] + 1\n            if tmp < val:\n                val = tmp\n            tmp = prev[j - 1] + cost\n            if tmp < val:\n                val = tmp\n            curr[j] = val\n        prev = curr\n    return prev[m]\n",
+      "error": null
+    }
+  ]
+}

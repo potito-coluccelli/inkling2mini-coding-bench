@@ -1,0 +1,20 @@
+{
+  "id": "min_coins",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount == 0:\n        return 0\n    if amount < 0:\n        return -1\n\n    positive_coins = [c for c in coins if c > 0]\n    if not positive_coins:\n        return -1\n\n    INF = amount + 1\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n\n    for c in positive_coins:\n        if c > amount:\n            continue\n        for i in range(c, amount + 1):\n            if dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n\n    return dp[amount] if dp[amount] <= amount else -1\n```",
+      "reasoning": "We need answer with single python code block containing complete solution. Need implement min_coins. Need be careful about types and constraints. No constraints given. Use standard library only. Need likely DP O(amount*len(coins)). If amount negative? amount 0 ->0. Probably amount nonnegative. Could handle negative returning -1. Coins may contain nonpositive values; filter positive. Unlimited supply. If impossible return -1.\n\nNeed provide code block only. Include function. Could include imports? none needed. Maybe use math.inf. Complexity fine. If amount large, DP with list; memory O(amount). Use deque? unlimited coins => unbounded knapsack min coins. DP is simplest.\n\nPotential subtlety: Use coin iteration ascending and dp[i] = min(dp[i], dp[i-c]+1) with dp starting [0]+[inf]*amount; for each coin c, for i from c to amount: if dp[i-c]+1 < dp[i], update. This allows unlimited. At end dp[amount] if inf return -1 else dp[amount].\n\nNeed maybe handle amount ==0 after filtering? return 0. Negative amount: -1. Coins unsorted: process all positive coins independently; ascending order works regardless because outer loops coins and inner increasing. If coins has duplicates fine.\n\nCould micro-optimize with local variables. Return int.\n\nNeed final exactly one python code block. No extra text. Ensure no explanation.",
+      "finish_reason": "stop",
+      "prompt_tokens": 121,
+      "gen_tokens": 545,
+      "prompt_tps": 302500.0,
+      "gen_tps": 21.2,
+      "wall_s": 25.8,
+      "code": "def min_coins(coins: list[int], amount: int) -> int:\n    if amount == 0:\n        return 0\n    if amount < 0:\n        return -1\n\n    positive_coins = [c for c in coins if c > 0]\n    if not positive_coins:\n        return -1\n\n    INF = amount + 1\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n\n    for c in positive_coins:\n        if c > amount:\n            continue\n        for i in range(c, amount + 1):\n            if dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n\n    return dp[amount] if dp[amount] <= amount else -1\n",
+      "error": null
+    }
+  ]
+}

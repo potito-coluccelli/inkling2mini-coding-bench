@@ -1,0 +1,20 @@
+{
+  "id": "edit_distance",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef edit_distance(a: str, b: str) -> int:\n    m, n = len(a), len(b)\n    prev = list(range(n + 1))\n    for i in range(1, m + 1):\n        curr = [i] * (n + 1)\n        ai = a[i - 1]\n        for j in range(1, n + 1):\n            cost = 0 if ai == b[j - 1] else 1\n            up = prev[j] + 1\n            left = curr[j - 1] + 1\n            diag = prev[j - 1] + cost\n            curr[j] = up if up < left else left\n            if diag < curr[j]:\n                curr[j] = diag\n        prev = curr\n    return prev[n]\n```",
+      "reasoning": "We need answer with single python code block, complete solution. Need write edit_distance. Standard DP O(mn) time/space. 1000x1000 = 1e6 operations, under 2 sec. Use list of rows, or two rows O(n) space. Need ensure code only. We can include function.\n\nSimplest:\ndef edit_distance(a,b):\n    m=len(a); n=len(b)\n    if m<n: swap? Not needed but maybe.\n    prev=list(range(n+1))\n    for i in range(1,m+1):\n        curr=[i]*(n+1)\n        ai=a[i-1]\n        for j in range(1,n+1):\n            cost=0 if ai==b[j-1] else 1\n            val=min(prev[j]+1, curr[j-1]+1, prev[j-1]+cost)\n            curr[j]=val\n        prev=curr\n    return prev[n]\n\nNeed efficient under 2 seconds; nested loop in Python 1e6 with min and indexing fine. Could optimize slightly. Provide only code block no explanations. Ensure exactly one code block. No extra text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 113,
+      "gen_tokens": 520,
+      "prompt_tps": 282500.0,
+      "gen_tps": 26.6,
+      "wall_s": 19.7,
+      "code": "def edit_distance(a: str, b: str) -> int:\n    m, n = len(a), len(b)\n    prev = list(range(n + 1))\n    for i in range(1, m + 1):\n        curr = [i] * (n + 1)\n        ai = a[i - 1]\n        for j in range(1, n + 1):\n            cost = 0 if ai == b[j - 1] else 1\n            up = prev[j] + 1\n            left = curr[j - 1] + 1\n            diag = prev[j - 1] + cost\n            curr[j] = up if up < left else left\n            if diag < curr[j]:\n                curr[j] = diag\n        prev = curr\n    return prev[n]\n",
+      "error": null
+    }
+  ]
+}

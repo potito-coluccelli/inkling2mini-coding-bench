@@ -1,0 +1,16 @@
+{
+  "id": "sql_injection",
+  "fixed": true,
+  "explanation_kw": true,
+  "explanation": "Root cause: `find_user` interpolates `name` directly into the SQL string with an f-string, so the apostrophe in `O'Brien` terminates the SQL string literal and produces invalid SQL (and it is also vulnerable to SQL injection in general). It should use a parameterized query instead.",
+  "error": null,
+  "content": "Root cause: `find_user` interpolates `name` directly into the SQL string with an f-string, so the apostrophe in `O'Brien` terminates the SQL string literal and produces invalid SQL (and it is also vulnerable to SQL injection in general). It should use a parameterized query instead.\n\n```python\nimport sqlite3\n\ndef make_db():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE users (name TEXT, email TEXT)\")\n    db.executemany(\"INSERT INTO users VALUES (?, ?)\",\n                   [(\"alice\", \"a@x.io\"), (\"bob\", \"b@x.io\"), (\"O'Brien\", \"o@x.io\")])\n    return db\n\ndef find_user(db, name):\n    \"\"\"Return list of (name, email) rows matching name exactly.\"\"\"\n    query = \"SELECT name, email FROM users WHERE name = ?\"\n    return db.execute(query, (name,)).fetchall()\n```",
+  "reasoning": "The user wants me to identify a bug in Python code. The bug is SQL injection / string formatting vulnerability. The `find_user` function uses an f-string to build SQL with a user-provided `name` directly interpolated. For `O'Brien`, the apostrophe breaks the SQL string, causing a syntax error or incorrect query.\n\nLet me check what actually happens: `SELECT name, email FROM users WHERE name = 'O'Brien'` — this is invalid SQL because the string literal ends at `O`, then `Brien` follows. SQLite would raise `sqlite3.OperationalError: near \"Brien\": syntax error`.\n\nThe fix: use parameterized query.\n\n```python\ndef find_user(db, name):\n    query = \"SELECT name, email FROM users WHERE name = ?\"\n    return db.execute(query, (name,)).fetchall()\n```\n\nThe root cause: interpolating `name` directly into the SQL string with an f-string instead of using bound parameters; the embedded single quote in `O'Brien` terminates the SQL string literal, causing a syntax error (and in general enables SQL injection).\n\nNeed to keep same function/class names and signatures. Same imports. Provide complete fixed code.\n\nLet me write the response. Keep root cause to 1-3 sentences. Then code block.",
+  "finish_reason": "stop",
+  "prompt_tokens": 318,
+  "gen_tokens": 557,
+  "prompt_tps": 168.7,
+  "gen_tps": 26.9,
+  "wall_s": 22.7,
+  "code": "import sqlite3\n\ndef make_db():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE users (name TEXT, email TEXT)\")\n    db.executemany(\"INSERT INTO users VALUES (?, ?)\",\n                   [(\"alice\", \"a@x.io\"), (\"bob\", \"b@x.io\"), (\"O'Brien\", \"o@x.io\")])\n    return db\n\ndef find_user(db, name):\n    \"\"\"Return list of (name, email) rows matching name exactly.\"\"\"\n    query = \"SELECT name, email FROM users WHERE name = ?\"\n    return db.execute(query, (name,)).fetchall()\n"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "group_anagrams",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in words:\n        key = ''.join(sorted(word))\n        groups.setdefault(key, []).append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n```",
+      "reasoning": "We need answer with single python code block. Need solve problem. Need think about details. Function group_anagrams(words) -> list[list[str]]. Group by sorted chars key. Within group sorted, duplicates kept. List of groups sorted by each group's first element. Since groups are sorted lists; group has min char... Sorting groups by first element. Ties? Two distinct groups cannot have same first element? They could have same first element but different other elements? Within an anagram group, sorted. Two different groups have distinct multiset of letters. Could their sorted lists share same first element? Yes e.g. group [\"ab\",\"ba\",\"bb\"]? Wait group of anagrams: sorted within group. Different groups e.g. \"aab\" sorted [\"aab\"], and \"abb\" sorted [\"abb\"], first elements \"aab\" vs \"abb\" distinct. Can two different anagram groups have same first element? Group A consists of words anagram of \"aab\": [\"aab\",\"aba\",\"baa\"] sorted => [\"aab\",\"aba\",\"baa\"], first \"aab\". Group B anagram of \"abc\": words [\"abc\"]? first \"abc\". Need same first element: e.g. group of \"aabc\" (words \"aabc\",\"abac\",\"abca\",\"aacc\"? wait anagrams of \"aabc\": all permutations with counts a2 b1 c1: sorted words: \"aabc\",\"aacb\",\"abac\",\"abca\",\"aacc\"? let's compute: multiset a,a,b,c. Words sorted lexicographically: \"aabc\",\"aacb\",\"abac\",\"abca\",\"acaa\"? No \"acaa\" multiset a,c,a,a = a3? No. Fine.) Each group distinct key; first element is min word in group. Could two groups have same min word? If min word equals same string, then it belongs to both groups, impossible because grouping partitions. So first elements distinct. Sorting by group[0] safe.\n\nImplementation: dict key = ''.join(sorted(word)); append word. Then groups = [sorted(v) for v in dict.values()]; groups.sort(key=lambda g: g[0]); return.\n\nEdge cases: empty list -> []. None? not required. Words with duplicates: kept; sorting keeps duplicates. Case-sensitive exact chars: yes.\n\nNeed output only code block. Could include from collections import defaultdict. Keep concise. Ensure type hints. Code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 131,
+      "gen_tokens": 718,
+      "prompt_tps": 82.2,
+      "gen_tps": 22.1,
+      "wall_s": 34.3,
+      "code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in words:\n        key = ''.join(sorted(word))\n        groups.setdefault(key, []).append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n",
+      "error": null
+    }
+  ]
+}

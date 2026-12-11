@@ -1,0 +1,20 @@
+{
+  "id": "lru_cache",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        value = self.cache[key]\n        self.cache.move_to_end(key)\n        return value\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n            self.cache.move_to_end(key)\n        else:\n            self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```",
+      "reasoning": "We need answer code block only. Need produce complete solution with imports. Use OrderedDict. __init__ capacity maybe validate? get returns -1 if missing. put: if key in cache, update value, move_to_end; else set and move_to_end; if len > capacity evict oldest. Capacity 0? handle: put evicts immediately? get on empty returns -1. If capacity 0, put should insert then evict all: implement by adding then if len>capacity: popitem(last=False). For capacity 0, adds then pops, cache empty. Fine.\n\nNote value could be -1 legitimately; spec says get returns -1 for missing, accepted.\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 162,
+      "gen_tokens": 365,
+      "prompt_tps": 95.0,
+      "gen_tps": 23.7,
+      "wall_s": 17.2,
+      "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        value = self.cache[key]\n        self.cache.move_to_end(key)\n        return value\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n            self.cache.move_to_end(key)\n        else:\n            self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n",
+      "error": null
+    }
+  ]
+}

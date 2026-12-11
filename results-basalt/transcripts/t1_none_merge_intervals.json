@@ -1,0 +1,20 @@
+{
+  "id": "merge_intervals",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = []\n    cur_start, cur_end = sorted_intervals[0][0], sorted_intervals[0][1]\n    for start, end in sorted_intervals[1:]:\n        if start <= cur_end:\n            if end > cur_end:\n                cur_end = end\n        else:\n            merged.append([cur_start, cur_end])\n            cur_start, cur_end = start, end\n    merged.append([cur_start, cur_end])\n    return merged\n```",
+      "reasoning": "We need answer with single python code block containing complete solution. Need implement. Need consider intervals touch inclusive: overlap condition start <= current_end (since inclusive touching e.g. [1,2],[2,3] merge). Sort by start then end. Iterate. Don't mutate input: can copy? Sorting creates new list if we sort key on list of tuples/slices? intervals is list[list[int]], we shouldn't mutate. We can create sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1])) — this creates new list but references same inner lists; we don't modify inner lists, fine. Build merged new lists. If intervals empty return []. Validate? Not required. Touch inclusive: if s <= cur_e.\n\nNeed output code only. Code block can include function. Ensure not mutate input. Use new lists.\n\nNeed maybe type hints list[list[int]]. Fine.",
+      "finish_reason": "stop",
+      "prompt_tokens": 145,
+      "gen_tokens": 426,
+      "prompt_tps": 87.8,
+      "gen_tps": 24.2,
+      "wall_s": 19.6,
+      "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = []\n    cur_start, cur_end = sorted_intervals[0][0], sorted_intervals[0][1]\n    for start, end in sorted_intervals[1:]:\n        if start <= cur_end:\n            if end > cur_end:\n                cur_end = end\n        else:\n            merged.append([cur_start, cur_end])\n            cur_start, cur_end = start, end\n    merged.append([cur_start, cur_end])\n    return merged\n",
+      "error": null
+    }
+  ]
+}

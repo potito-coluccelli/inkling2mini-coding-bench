@@ -1,0 +1,20 @@
+{
+  "id": "min_coins",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount == 0:\n        return 0\n    INF = float('inf')\n    dp = [0] + [INF] * amount\n    for i in range(1, amount + 1):\n        best = INF\n        for c in coins:\n            if 0 < c <= i and dp[i - c] != INF:\n                val = dp[i - c] + 1\n                if val < best:\n                    best = val\n        dp[i] = best\n    return -1 if dp[amount] == INF else dp[amount]\n```",
+      "reasoning": "We need answer with single python code block. Need provide complete solution. Need ensure code defines min_coins. Simple DP. Consider amount 0 -> 0. coins positive denominations; ignore nonpositive? Signature positive denomination. Use dp array size amount+1, infinity. For i in 1..amount: for c in coins: if c<=i and dp[i-c]!=inf: dp[i]=min(dp[i], dp[i-c]+1). Return -1 if dp[amount] inf else dp[amount]. Optimized? fine.\n\nNeed final only code block no explanation.",
+      "finish_reason": "stop",
+      "prompt_tokens": 121,
+      "gen_tokens": 311,
+      "prompt_tps": 302500.0,
+      "gen_tps": 20.9,
+      "wall_s": 15.0,
+      "code": "def min_coins(coins: list[int], amount: int) -> int:\n    if amount == 0:\n        return 0\n    INF = float('inf')\n    dp = [0] + [INF] * amount\n    for i in range(1, amount + 1):\n        best = INF\n        for c in coins:\n            if 0 < c <= i and dp[i - c] != INF:\n                val = dp[i - c] + 1\n                if val < best:\n                    best = val\n        dp[i] = best\n    return -1 if dp[amount] == INF else dp[amount]\n",
+      "error": null
+    }
+  ]
+}

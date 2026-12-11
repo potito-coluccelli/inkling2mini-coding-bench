@@ -1,0 +1,20 @@
+{
+  "id": "group_anagrams",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for word in words:\n        groups[''.join(sorted(word))].append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n```",
+      "reasoning": "We need answer code block only. Need produce complete solution. Need think through requirements: group anagrams, case-sensitive exact characters. Each group sorted, duplicates kept; list of groups sorted by each group's first element. Straightforward.\n\nNeed ensure function uses only stdlib. Could use defaultdict(list), key = ''.join(sorted(word)). Then groups = [sorted(v) for v in dict...] but sorted by first element after sorting. If sort groups by first element, duplicates kept within group. Note if groups have same first element? Different anagram groups cannot have same first element sorted? First element of a group could be identical? Example words: \"ab\",\"ba\",\"bb\"? groups: {\"ab\",\"ba\"} first \"ab\"; {\"bb\"} first \"bb\". No duplicate first across groups because first element belongs to only one group. But groups sorted by first element string. Could there be two groups with same first element? first element determines the word, and a word belongs to one anagram class, so no. Fine.\n\nPotential subtlety: sorting list of groups by each group's first element: groups are lists; sorted(groups, key=lambda g: g[0]). Empty words? Input list[str] may contain empty string. Empty string key '' sorted '' group ['']. Fine.\n\nNeed return list of lists.\n\nCode:\nfrom collections import defaultdict\n\ndef group_anagrams(words):\n    groups = defaultdict(list)\n    for w in words:\n        groups[''.join(sorted(w))].append(w)\n    result = [sorted(g) for g in groups.values()]\n    result.sort(key=lambda g: g[0])\n    return result\n\nNeed maybe preserve exact characters. Yes.\n\nFinal should be single python code block no explanations.",
+      "finish_reason": "stop",
+      "prompt_tokens": 129,
+      "gen_tokens": 529,
+      "prompt_tps": 322500.0,
+      "gen_tps": 22.1,
+      "wall_s": 24.1,
+      "code": "from collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for word in words:\n        groups[''.join(sorted(word))].append(word)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n",
+      "error": null
+    }
+  ]
+}

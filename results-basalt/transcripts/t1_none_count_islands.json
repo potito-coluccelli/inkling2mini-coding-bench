@@ -1,0 +1,20 @@
+{
+  "id": "count_islands",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef count_islands(grid: list[str]) -> int:\n    if not grid:\n        return 0\n    rows = len(grid)\n    cols = len(grid[0])\n    if cols == 0:\n        return 0\n\n    visited = [[False] * cols for _ in range(rows)]\n    count = 0\n    directions = ((1, 0), (-1, 0), (0, 1), (0, -1))\n\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and not visited[r][c]:\n                count += 1\n                visited[r][c] = True\n                stack = [(r, c)]\n                while stack:\n                    x, y = stack.pop()\n                    for dx, dy in directions:\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < rows and 0 <= ny < cols and not visited[nx][ny] and grid[nx][ny] == '1':\n                            visited[nx][ny] = True\n                            stack.append((nx, ny))\n    return count\n```",
+      "reasoning": "We need answer with single python code block containing complete solution. Need implement count_islands with iterative flood fill/DFS or union find. Need no extra text. Ensure code block only. Need think through edge cases.\n\nGrid list[str], equal length, can be empty. Size may be 300x300, recursion limit avoided by iterative stack.\n\nImplementation:\n\ndef count_islands(grid):\n    if not grid: return 0\n    rows = len(grid); cols = len(grid[0]) if rows else 0\n    if cols == 0: return 0\n    visited = [[False]*cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and not visited[r][c]:\n                count += 1\n                stack = [(r,c)]\n                visited[r][c] = True\n                while stack:\n                    x,y = stack.pop()\n                    for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):\n                        nx,ny = x+dx,y+dy\n                        if 0 <= nx < rows and 0 <= ny < cols and not visited[nx][ny] and grid[nx][ny] == '1':\n                            visited[nx][ny] = True\n                            stack.append((nx,ny))\n    return count\n\nThat's fine. Maybe use bytearray visited for memory but not needed. Need complete solution in code block. No explanations. Should include only code. Done.",
+      "finish_reason": "stop",
+      "prompt_tokens": 142,
+      "gen_tokens": 730,
+      "prompt_tps": 85.4,
+      "gen_tps": 35.1,
+      "wall_s": 22.5,
+      "code": "def count_islands(grid: list[str]) -> int:\n    if not grid:\n        return 0\n    rows = len(grid)\n    cols = len(grid[0])\n    if cols == 0:\n        return 0\n\n    visited = [[False] * cols for _ in range(rows)]\n    count = 0\n    directions = ((1, 0), (-1, 0), (0, 1), (0, -1))\n\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and not visited[r][c]:\n                count += 1\n                visited[r][c] = True\n                stack = [(r, c)]\n                while stack:\n                    x, y = stack.pop()\n                    for dx, dy in directions:\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < rows and 0 <= ny < cols and not visited[nx][ny] and grid[nx][ny] == '1':\n                            visited[nx][ny] = True\n                            stack.append((nx, ny))\n    return count\n",
+      "error": null
+    }
+  ]
+}

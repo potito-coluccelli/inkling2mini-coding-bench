@@ -6,7 +6,7 @@ Questo repository contiene una piccola suite di test di programmazione per LLM c
 
 Ogni risposta del modello viene **eseguita e verificata con test automatici che il modello non vede**. Se fallisce, riceve l'errore (traceback, output del compilatore o dei test) e ha un secondo tentativo.
 
-Il racconto completo e i commenti sui risultati sono nell'[articolo sul blog](https://entangledev.com/it/blog/inkling-2-mini-local-coding/); il resoconto tecnico è in [REPORT_IT.md](REPORT_IT.md).
+Il racconto completo e i commenti sui risultati sono nell'[articolo sul blog](https://entangledev.com/it/blog/inkling-2-mini-local-coding/); il resoconto tecnico è in [REPORT_IT.md](REPORT_IT.md). Ho fatto girare lo stesso benchmark anche su [Basalt](https://github.com/jesdga95/basalt), un motore più recente per le GPU NVIDIA Blackwell: il confronto con llama.cpp è in [REPORT_INKLING_BASALT_IT.md](REPORT_INKLING_BASALT_IT.md).
 
 ## Cosa misura
 
@@ -113,6 +113,15 @@ LLM_BASE_URL=http://localhost:1234/v1 LLM_MODEL=nome-modello LLM_EFFORT=off RESU
 
 Con server diversi da llama.cpp i test 1–4 funzionano allo stesso modo. Il test di velocità, invece, è preciso solo con llama.cpp: gli altri server non restituiscono i tempi separati di lettura e generazione, quindi la velocità viene stimata dal tempo totale.
 
+### Con Basalt
+
+[Basalt](https://github.com/jesdga95/basalt) legge `chat_template_kwargs.reasoning_effort` e restituisce i `timings` nello stesso formato di llama.cpp, quindi l'harness funziona senza modifiche e il test di velocità è preciso. Due cose da sapere:
+
+- **Memoria:** tiene gli expert che non stanno sulla GPU in RAM bloccata (page-locked). Con 8 GB di VRAM, Inkling-2 Mini ha bisogno di circa 19–20 GB di RAM libera; con meno, l'OOM killer del kernel lo ferma.
+- **Test di velocità:** Basalt ignora `cache_prompt: false`, quindi avvia il server con `--prompt-cache 0` prima di lanciare `run_t5_perf.py`.
+
+La configurazione che ho usato, e come allinearlo al comportamento di llama.cpp (`answer-room 0`, `thinking-loop-tokens 0`), sono in [REPORT_INKLING_BASALT_IT.md](REPORT_INKLING_BASALT_IT.md).
+
 ## 3. Leggi i risultati
 
 ```bash
@@ -136,6 +145,8 @@ La cartella `results/` di questo repository contiene i miei risultati, utili com
 4. Polyglot [high]     5/8 first try, 7/8 after repair
 5. Speed               ~26 tok/s generazione, ~165 tok/s lettura del prompt (RTX 5060 Laptop 8 GB)
 ```
+
+Gli stessi test su Basalt sono in `results-basalt/` (e in `results-basalt-nospec/` il test di velocità con il drafting spento): circa 50 tok/s in generazione e circa 1.550 tok/s in lettura del prompt, sullo stesso portatile.
 
 Se lo rifai, mi farebbe piacere sapere come va sul tuo hardware.
 
@@ -171,10 +182,13 @@ suites/
   t3_hidden_tests.py  i test nascosti del test 3
   t3_reference.md     una soluzione di riferimento del test 3
   t4_polyglot.py      problemi, input e soluzioni di riferimento del test 4
-results/              i miei risultati
+results/              i miei risultati (llama.cpp)
+results-basalt/       i miei risultati su Basalt
+results-basalt-nospec/   test di velocità su Basalt con il drafting spento
 run_all.sh            l'intera pipeline
 README.md / README_IT.md   questo file (inglese / italiano)
 REPORT.md / REPORT_IT.md   il resoconto tecnico dei miei risultati (inglese / italiano)
+REPORT_INKLING_BASALT.md / REPORT_INKLING_BASALT_IT.md   Basalt contro llama.cpp (inglese / italiano)
 ```
 
 ## Licenza

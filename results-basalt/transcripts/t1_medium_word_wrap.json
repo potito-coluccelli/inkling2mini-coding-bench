@@ -1,0 +1,20 @@
+{
+  "id": "word_wrap",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = \"\"\n    for word in words:\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current = current + \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n```",
+      "reasoning": "We need answer with code block only. Need craft function. Consider greedy word wrap: split text on whitespace. Words list. Lines: build current line; for word in words: if current empty: if len(word)>width? Still add word alone even longer. else line=word. Else if len(current)+1+len(word)<=width: append. else: append current line, current=word. At end append current if nonempty.\n\nNeed handle width? Could be <=0? Specification says lines must not exceed width; width presumably positive. Could handle width<=0: each word its own line? If width 0, even word can't fit, word on own line unbroken. Greedy with empty current: line=word; next word: len(current)+1+len(word) <= 0 false, push current. Works. If current line empty and width<=0, line=word regardless. Good.\n\nReturn list. Empty text -> []. Use text.split().\n\nNeed only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 140,
+      "gen_tokens": 362,
+      "prompt_tps": 86.2,
+      "gen_tps": 25.1,
+      "wall_s": 16.2,
+      "code": "def word_wrap(text: str, width: int) -> list[str]:\n    words = text.split()\n    lines = []\n    current = \"\"\n    for word in words:\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current = current + \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n",
+      "error": null
+    }
+  ]
+}

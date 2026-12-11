@@ -1,0 +1,20 @@
+{
+  "id": "parse_duration",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"input must be a string\")\n    m = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if m is None:\n        raise ValueError(\"invalid duration string\")\n    h, mi, sec = m.groups()\n    if h is None and mi is None and sec is None:\n        raise ValueError(\"invalid duration string\")\n    return int(h or 0) * 3600 + int(mi or 0) * 60 + int(sec or 0)\n```",
+      "reasoning": "We need answer with code block only. Need produce complete solution. Need think edge cases: parse_duration(s:str)->int. Units h,m,s; each may appear at most once, order h,m,s, numbers non-negative integers with one or more digits. Raise ValueError for anything else (empty string, unknown unit, wrong order, repeated unit, missing number, whitespace).\n\nNeed infer whether string can be '0s' etc yes. Could string be empty -> ValueError. Format like '1h30m15s'. Each unit may appear at most once and must appear in order h,m,s. So possible strings: sequence of optional h? Must contain at least one unit? \"empty string\" invalid. What about '0'? missing unit invalid. What about '1h2'? missing unit invalid. What about '1h30m15s ' whitespace invalid.\n\nImplementation: regex perhaps ^(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?$ and ensure at least one group not None. But does this enforce \"each may appear at most once\"? yes. Wrong order? Pattern only allows h then m then s; '15s30m' won't match because regex anchored and no groups in wrong order. However '30m15s' fine. '10s' fine. '1H' unknown unit -> no match. Missing number 'h' -> no match. Whitespace -> no match. Empty -> match empty -> groups all None -> raise.\n\nBut subtle: regex allows '1h' only, '1h30' no (trailing digits after h? pattern optional h then optional m; '1h30' would have after h expects m or end; '30' doesn't match m, so fail). Good.\n\nPotential pitfall: string of only numbers '123' should fail; all groups None -> fail.\n\nReturn int(h)*3600 + int(m)*60 + int(s). Use defaults '0'.\n\nNeed code block with import? no imports needed.\n\nNeed only code block, no explanation. Ensure no tests. Provide function. Maybe include from __future__? Not needed.\n\nLet's craft concise.",
+      "finish_reason": "stop",
+      "prompt_tokens": 172,
+      "gen_tokens": 707,
+      "prompt_tps": 103.8,
+      "gen_tps": 21.1,
+      "wall_s": 35.5,
+      "code": "import re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"input must be a string\")\n    m = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if m is None:\n        raise ValueError(\"invalid duration string\")\n    h, mi, sec = m.groups()\n    if h is None and mi is None and sec is None:\n        raise ValueError(\"invalid duration string\")\n    return int(h or 0) * 3600 + int(mi or 0) * 60 + int(sec or 0)\n",
+      "error": null
+    }
+  ]
+}

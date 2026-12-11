@@ -1,0 +1,20 @@
+{
+  "id": "parse_duration",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"invalid duration\")\n    match = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if match is None:\n        raise ValueError(\"invalid duration\")\n    h, m, ssec = match.groups()\n    if h is None and m is None and ssec is None:\n        raise ValueError(\"invalid duration\")\n    hours = int(h) if h is not None else 0\n    minutes = int(m) if m is not None else 0\n    seconds = int(ssec) if ssec is not None else 0\n    return hours * 3600 + minutes * 60 + seconds\n```",
+      "reasoning": "We need answer code. Need produce complete solution: imports, function. Must think details.\n\nRequirements: parse_duration(s:str)->int returning seconds for strings like '1h30m15s', '45m', '2h', '10s'. Units h,m,s; each at most once; must appear in order h,m,s; numbers non-negative integers with one or more digits. Raise ValueError for anything else (empty string, unknown unit, wrong order, repeated unit, missing number, whitespace).\n\nNeed robust regex or manual parse. Use regex: ^(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?$ with constraint at least one component and order by construction. But this regex allows empty string (all groups none) and also e.g. \"h\"? No because number required. It allows \"1h\" ok. It allows \"1h2h\"? No since after h group, m/s groups; \"2h\" wouldn't match because second h unmatched. It allows \"1h2m3m\"? no. Wrong order \"30m1h\"? regex after m group expects s or end; h unmatched -> fail. Good. Empty string -> all groups None, need raise. Also whitespace anywhere -> fail due anchors. Unknown unit -> fail. Missing number: e.g. \"h\" fails; \"1H\" uppercase fails. Non-negative integers with one or more digits; \"0s\" allowed? non-negative yes. Return seconds = h*3600 + m*60 + s.\n\nNeed ensure type str? Not specified; could just assume. Could also raise TypeError? Requirement says ValueError for anything else. If input not str, regex would error; maybe convert? Keep simple: if not isinstance(s,str): raise ValueError. But that may be beyond. Fine.\n\nRegex fullmatch with groups. Note if string \"0\" no unit -> regex all groups None -> fail. If string \"1h\" ok. If string \"1h0m0s\" ok.\n\nPotential nuance: \"at most once\" and order: regex enforces. Handling groups: h = m1 or 0. Use dict. Implement.\n\nNeed answer exactly one python code block no extra text. Include function only maybe.",
+      "finish_reason": "stop",
+      "prompt_tokens": 170,
+      "gen_tokens": 756,
+      "prompt_tps": 103.1,
+      "gen_tps": 22.2,
+      "wall_s": 35.9,
+      "code": "import re\n\ndef parse_duration(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"invalid duration\")\n    match = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if match is None:\n        raise ValueError(\"invalid duration\")\n    h, m, ssec = match.groups()\n    if h is None and m is None and ssec is None:\n        raise ValueError(\"invalid duration\")\n    hours = int(h) if h is not None else 0\n    minutes = int(m) if m is not None else 0\n    seconds = int(ssec) if ssec is not None else 0\n    return hours * 3600 + minutes * 60 + seconds\n",
+      "error": null
+    }
+  ]
+}

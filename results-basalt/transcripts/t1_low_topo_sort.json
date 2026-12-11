@@ -1,0 +1,20 @@
+{
+  "id": "topo_sort",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport heapq\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    edges = set()\n    for u, targets in graph.items():\n        for v in targets:\n            nodes.add(v)\n            edges.add((u, v))\n\n    indegree = {n: 0 for n in nodes}\n    for u, v in edges:\n        indegree[v] += 1\n\n    heap = [n for n in nodes if indegree[n] == 0]\n    heapq.heapify(heap)\n\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in set(graph.get(u, ())):\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(order) != len(nodes):\n        raise ValueError(\"cycle detected\")\n    return order\n```",
+      "reasoning": "We need answer with single python code block. Need solve problem. Let's reason.\n\nWe have graph dict[str, list[str]] where graph[u] lists nodes that u must come BEFORE (edges u->v). Nodes may appear only as targets. Need topological order; when several nodes are available, pick lexicographically smallest. Raise ValueError if cycle.\n\nInterpretation: Nodes are keys and all targets. Edge u->v means u before v. Need output list of nodes in order such that if u->v, u appears before v. Available nodes = nodes with indegree 0 (no prerequisites). Use min-heap of available nodes (lexicographically smallest). Standard Kahn with heap. Initialize indegree from all nodes: for each u in nodes, for each v in graph.get(u, []): if v not visited... compute. Need include nodes appearing only as targets. Build all_nodes = set(graph) | set(target). But duplicate targets fine. indegree dict all nodes 0. For u, targets in graph.items(): for v in targets: if v not in node set add. indegree[v] += 1 (edge from u to v; if duplicate edges in same list? Could indegree count duplicates but only decrement once? Need handle duplicates. Safer dedupe edges: seen set of (u,v). Then indegree counts unique incoming edges. all nodes set.\n\nHeap of indegree 0. Pop smallest, append, for each node w in graph.get(u, ()): decrement indegree[w], if becomes 0 push.\n\nIf after pops len(order) != len(nodes): raise ValueError(\"cycle\").\n\nNeed type hints. Compose final only code block.\n\nNeed ensure no explanation outside. Code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 154,
+      "gen_tokens": 683,
+      "prompt_tps": 92.3,
+      "gen_tps": 24.7,
+      "wall_s": 29.4,
+      "code": "import heapq\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    edges = set()\n    for u, targets in graph.items():\n        for v in targets:\n            nodes.add(v)\n            edges.add((u, v))\n\n    indegree = {n: 0 for n in nodes}\n    for u, v in edges:\n        indegree[v] += 1\n\n    heap = [n for n in nodes if indegree[n] == 0]\n    heapq.heapify(heap)\n\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in set(graph.get(u, ())):\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(order) != len(nodes):\n        raise ValueError(\"cycle detected\")\n    return order\n",
+      "error": null
+    }
+  ]
+}

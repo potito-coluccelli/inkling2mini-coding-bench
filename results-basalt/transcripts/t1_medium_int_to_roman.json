@@ -1,0 +1,20 @@
+{
+  "id": "int_to_roman",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or not 1 <= n <= 3999:\n        raise ValueError(\"n must be an integer between 1 and 3999\")\n    values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]\n    symbols = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I']\n    result = []\n    for value, symbol in zip(values, symbols):\n        while n >= value:\n            result.append(symbol)\n            n -= value\n    return ''.join(result)\n```",
+      "reasoning": "The task: write int_to_roman function. Standard implementation.\n\nNeed to output only a Python code block. Include imports (none needed). Raise ValueError outside 1..3999.\n\nImplementation:\n\n```python\ndef int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or isinstance(n, bool) or n < 1 or n > 3999:\n        raise ValueError(\"n must be an integer between 1 and 3999\")\n    val = [1000,900,500,400,100,90,50,40,10,9,5,4,1]\n    sym = ['M','CM','D','CD','C','XC','L','XL','X','IX','V','IV','I']\n    result = []\n    for v, s in zip(val, sym):\n        while n >= v:\n            result.append(s)\n            n -= v\n    return ''.join(result)\n```\n\nShould I exclude bool? Not necessary but fine. Keep simple. Note bool is instance of int; could allow. I'll just check range. Use int check maybe. Keep simple:\n\n```python\ndef int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or not 1 <= n <= 3999:\n        raise ValueError(...)\n```\n\nisinstance(True, int) is True, so True would be 1 → valid. That's acceptable. Fine.\n\nReturn only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 103,
+      "gen_tokens": 598,
+      "prompt_tps": 114444.4,
+      "gen_tps": 24.6,
+      "wall_s": 24.4,
+      "code": "def int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or not 1 <= n <= 3999:\n        raise ValueError(\"n must be an integer between 1 and 3999\")\n    values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]\n    symbols = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I']\n    result = []\n    for value, symbol in zip(values, symbols):\n        while n >= value:\n            result.append(symbol)\n            n -= value\n    return ''.join(result)\n",
+      "error": null
+    }
+  ]
+}

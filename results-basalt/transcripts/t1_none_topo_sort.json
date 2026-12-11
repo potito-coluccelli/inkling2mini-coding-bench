@@ -1,0 +1,20 @@
+{
+  "id": "topo_sort",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom heapq import heappush, heappop\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    for succ in graph.values():\n        nodes.update(succ)\n\n    indegree = {n: 0 for n in nodes}\n    for u, succs in graph.items():\n        for v in succs:\n            indegree[v] += 1\n\n    heap = [n for n, d in indegree.items() if d == 0]\n    heap.sort()\n    import heapq\n    heapq.heapify(heap)\n\n    result = []\n    while heap:\n        u = heappop(heap)\n        result.append(u)\n        for v in graph.get(u, []):\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                heappush(heap, v)\n\n    if len(result) != len(nodes):\n        raise ValueError(\"cycle detected\")\n    return result\n```",
+      "reasoning": "We need answer coding challenge. Need provide single python code block, no explanation. Need implement topo_sort.\n\nGraph dict[str,list[str]]: graph[u] lists nodes u must come BEFORE (edges u->v). That means u precedes v. So edge direction: u -> v, u before v. Nodes may appear only as targets. Need include all nodes (keys and targets). Deterministic lexicographically smallest available. Kahn with min-heap of nodes with in-degree 0 where in-degree = number of predecessors (nodes that must come before this node). Let's define:\n- nodes set = keys + all targets.\n- indegrees: for each u, for each v in graph[u], if u == v? self-loop -> cycle. We can handle generally.\n- Build adjacency: graph[u] as list of successors v (u before v).\n- indegree[v] = number of u with v in graph[u]. Nodes only as targets have indegree maybe >0 and no outgoing.\n- initialize heap with nodes with indegree 0. Pop smallest. Append. For each succ in graph.get(u, []), decrease indegree[succ]; if 0 push.\n- if len(result) < len(nodes): raise ValueError cycle.\n\nLexicographically smallest available among min-indegree zero — heap works. Need careful that graph[u] may have duplicates? Probably list, could contain duplicates. Need handle duplicates: if duplicate edges u->v, decrement indegree accordingly and count consistently. Build indegrees by iterating all edges including duplicates; adjacency also includes duplicates; decrement once per edge. That's fine. But nodes only as targets: set includes them. Keys maybe contain a node that only has empty list; indegree 0.\n\nNeed consider graph dict with nodes as keys only: graph[u] where u must come before... If graph[u] empty, u available.\n\nValueError message maybe \"cycle detected\".\n\nReturn list.\n\nNeed produce exactly one code block. Ensure type hints list[str] fine for py3.9+. Could use from heapq import heappush, heappop.\n\nNeed no tests. Just code.",
+      "finish_reason": "stop",
+      "prompt_tokens": 152,
+      "gen_tokens": 775,
+      "prompt_tps": 92.1,
+      "gen_tps": 25.7,
+      "wall_s": 31.9,
+      "code": "from heapq import heappush, heappop\n\ndef topo_sort(graph: dict[str, list[str]]) -> list[str]:\n    nodes = set(graph)\n    for succ in graph.values():\n        nodes.update(succ)\n\n    indegree = {n: 0 for n in nodes}\n    for u, succs in graph.items():\n        for v in succs:\n            indegree[v] += 1\n\n    heap = [n for n, d in indegree.items() if d == 0]\n    heap.sort()\n    import heapq\n    heapq.heapify(heap)\n\n    result = []\n    while heap:\n        u = heappop(heap)\n        result.append(u)\n        for v in graph.get(u, []):\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                heappush(heap, v)\n\n    if len(result) != len(nodes):\n        raise ValueError(\"cycle detected\")\n    return result\n",
+      "error": null
+    }
+  ]
+}

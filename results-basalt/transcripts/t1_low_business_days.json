@@ -1,0 +1,20 @@
+{
+  "id": "business_days",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom datetime import date\n\ndef business_days(start: date, end: date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    n = (end - start).days\n    if n <= 0:\n        return 0\n    start_dow = start.weekday()\n    full, rem = divmod(n, 7)\n    return full * 5 + sum(1 for i in range(rem) if (start_dow + i) % 7 < 5)\n```",
+      "reasoning": "We need answer code only in python block. Need craft function.\n\nCount weekdays Mon-Fri in half-open [start,end). Simplest O(1): use date arithmetic and weekday counting.\n\nNeed handle end<start by negative.\n\nApproach: count weekdays in [start,end). Let days = (end-start).days. For each day d from start to end-1, weekday = (start.toordinal()+i)%7 where 0=Monday? Python date.weekday: Monday=0..Sunday=6. Weekday condition dow<5.\n\nCount = sum_{i=0}^{n-1} [ (start_dow+i)%7 <5 ]. Over full weeks: n//7 *5. Remainder r = n%7; count days i=0..r-1 with (start_dow+i)%7<5. O(1) with loop of at most 6, fine (constant). Or derive formula. Loop <=6 is O(1). That's acceptable.\n\nAlternatively use numpy? no.\n\nImplementation:\n\nfrom datetime import date\n\ndef business_days(start,end):\n    if end < start:\n        return -business_days(end,start)\n    n = (end-start).days\n    if n<=0: return 0\n    start_dow = start.weekday()\n    full, rem = divmod(n,7)\n    return full*5 + sum(1 for i in range(rem) if (start_dow+i)%7 <5)\n\nCheck end==start returns 0. n negative? handled by swap. Good.\n\nNeed single code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 150,
+      "gen_tokens": 518,
+      "prompt_tps": 88.2,
+      "gen_tps": 23.6,
+      "wall_s": 23.9,
+      "code": "from datetime import date\n\ndef business_days(start: date, end: date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    n = (end - start).days\n    if n <= 0:\n        return 0\n    start_dow = start.weekday()\n    full, rem = divmod(n, 7)\n    return full * 5 + sum(1 for i in range(rem) if (start_dow + i) % 7 < 5)\n",
+      "error": null
+    }
+  ]
+}
