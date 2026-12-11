@@ -1,0 +1,20 @@
+{
+  "id": "count_islands",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import deque\n\ndef count_islands(grid: list[str]) -> int:\n    if not grid or not grid[0]:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    visited = [[False] * cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and not visited[r][c]:\n                count += 1\n                visited[r][c] = True\n                q = deque([(r, c)])\n                while q:\n                    x, y = q.popleft()\n                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == '1' and not visited[nx][ny]:\n                            visited[nx][ny] = True\n                            q.append((nx, ny))\n    return count\n```",
+      "reasoning": "We need answer with single python code block containing complete solution. Need count islands 4-dir. Empty grid ->0. Grid 300x300 all-land cannot recursion limit -> iterative DFS/BFS or union-find. Implement with deque BFS, mark visited by changing grid? Should not mutate input perhaps copy grid. Use set of visited or boolean visited. Simpler: iterate cells, if '1' and not visited, BFS. Count. Empty grid returns 0. Also rows equal length per problem. Fine.\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 144,
+      "gen_tokens": 438,
+      "prompt_tps": 86.9,
+      "gen_tps": 29.9,
+      "wall_s": 16.4,
+      "code": "from collections import deque\n\ndef count_islands(grid: list[str]) -> int:\n    if not grid or not grid[0]:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    visited = [[False] * cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and not visited[r][c]:\n                count += 1\n                visited[r][c] = True\n                q = deque([(r, c)])\n                while q:\n                    x, y = q.popleft()\n                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == '1' and not visited[nx][ny]:\n                            visited[nx][ny] = True\n                            q.append((nx, ny))\n    return count\n",
+      "error": null
+    }
+  ]
+}

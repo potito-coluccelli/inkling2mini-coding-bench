@@ -1,0 +1,20 @@
+{
+  "id": "parse_duration",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    match = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if match is None:\n        raise ValueError(f\"invalid duration: {s!r}\")\n    h, m, sec = match.groups()\n    if h is None and m is None and sec is None:\n        raise ValueError(\"invalid duration: string contains no components\")\n    total = 0\n    if h is not None:\n        total += int(h) * 3600\n    if m is not None:\n        total += int(m) * 60\n    if sec is not None:\n        total += int(sec)\n    return total\n```",
+      "reasoning": "We need to write a parse_duration function. Requirements:\n- Strings like '1h30m15s', '45m', '2h', '10s'\n- Units h, m, s; each may appear at most once\n- Order h, m, s\n- Numbers are non-negative integers with one or more digits\n- Raise ValueError for anything else\n\nLet's design: use regex to validate fully, and parse groups.\n\nA clean approach: regex like `^(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?$` and then check that at least one part matched. But regex with optional groups allows things like 'h' alone? No—since group is `([0-9]+)h`, 'h' alone won't match the group, so `^(?:([0-9]+)h)?$` would match empty string... wait empty string: all groups absent, so `^(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?$` matches empty string. So we check at least one group not None.\n\nAlso whitespace: not matched, so ValueError automatically. Unknown unit: regex won't match -> ValueError. Wrong order: e.g. '30m1h' — regex anchored with order h,m,s, so '30m1h' won't fully match -> ValueError. Repeated unit: '1h1h' won't match. Missing number: 'h' won't match. Numbers non-negative integers — digits only, no sign. Leading zeros allowed presumably ('01h'?). \"non-negative integers with one or more digits\" — '01' is one or more digits, presumably allowed. Regex `[0-9]+` allows leading zeros; that's fine.\n\nAlternatively write manual parser for clarity. Regex is simple and reliable.\n\nReturn seconds = h*3600 + m*60 + s.\n\nEdge: '0s' returns 0. That's fine.\n\n```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    match = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if match is None:\n        raise ValueError(...)\n    h, m, sec = match.groups()\n    if h is None and m is None and sec is None:\n        raise ValueError('empty string')\n    ...\n```\n\nre.fullmatch requires the pattern to cover entire string. Empty string matches the pattern (all optional), so check groups.\n\nError message: any value. Could raise ValueError(f\"invalid duration: {s!r}\").\n\nThat should be complete. Maybe also handle non-string input? Not required. Keep it simple.\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 172,
+      "gen_tokens": 924,
+      "prompt_tps": 103.7,
+      "gen_tps": 24.9,
+      "wall_s": 39.0,
+      "code": "import re\n\ndef parse_duration(s: str) -> int:\n    match = re.fullmatch(r'(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?', s)\n    if match is None:\n        raise ValueError(f\"invalid duration: {s!r}\")\n    h, m, sec = match.groups()\n    if h is None and m is None and sec is None:\n        raise ValueError(\"invalid duration: string contains no components\")\n    total = 0\n    if h is not None:\n        total += int(h) * 3600\n    if m is not None:\n        total += int(m) * 60\n    if sec is not None:\n        total += int(sec)\n    return total\n",
+      "error": null
+    }
+  ]
+}

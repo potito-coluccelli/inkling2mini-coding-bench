@@ -1,0 +1,20 @@
+{
+  "id": "merge_intervals",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = []\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n```",
+      "reasoning": "We need answer with single python code block containing complete solution. Need no explanations outside. We can include imports? standard library only. Need ensure don't mutate input; sorted(intervals, key=lambda x: (x[0], x[1])) creates new list of references to inner lists; merging creates new lists, so input not mutated. Also validate intervals? Not requested. Need inclusive touching: merge if current start <= last_end (or <= last_end +? Since inclusive touching [1,2] and [2,3] merge: condition start <= last_end? For [1,2] and [2,3], start 2 <= last_end 2 yes. For [1,2] and [3,4], start 3 > 2 no. Good. What about [1,2] and [2,2], merged. Fine.\n\nImplement function. Maybe handle empty. Return list.\n\nNeed code only in block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 147,
+      "gen_tokens": 369,
+      "prompt_tps": 88.7,
+      "gen_tps": 23.5,
+      "wall_s": 17.4,
+      "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = []\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n",
+      "error": null
+    }
+  ]
+}

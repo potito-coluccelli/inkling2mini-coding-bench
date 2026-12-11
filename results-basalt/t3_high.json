@@ -1,0 +1,12 @@
+{
+  "effort": "high",
+  "total_tests": 11,
+  "round1_passed": 11,
+  "round1_failed": 0,
+  "final_passed": 11,
+  "final_failed": 0,
+  "rounds": 1,
+  "gen_tokens": 10700,
+  "prompt_tokens": 2442,
+  "wall_s": 182
+}

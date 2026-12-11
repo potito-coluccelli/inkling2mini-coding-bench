@@ -1,0 +1,20 @@
+{
+  "id": "next_permutation",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef next_permutation(nums: list[int]) -> list[int]:\n    arr = list(nums)\n    n = len(arr)\n    if n < 2:\n        return arr\n\n    # Find the largest i such that arr[i] < arr[i + 1]\n    i = n - 2\n    while i >= 0 and arr[i] >= arr[i + 1]:\n        i -= 1\n\n    # No such i: already the last permutation -> return first (sorted)\n    if i == -1:\n        return sorted(arr)\n\n    # Find the largest j > i such that arr[j] > arr[i]\n    j = n - 1\n    while arr[j] <= arr[i]:\n        j -= 1\n\n    arr[i], arr[j] = arr[j], arr[i]\n    arr[i + 1:] = arr[i + 1:][::-1]\n    return arr\n```",
+      "reasoning": "We need to write next_permutation that handles duplicates. Standard approach: find largest i such that nums[i] < nums[i+1]. If none, reverse (sorted) → first permutation. Else find largest j > i such that nums[j] > nums[i], swap, reverse suffix from i+1.\n\nEmpty list: return copy.\n\nHandle duplicates naturally with those steps.\n\nReturn new list.\n\nEdge cases: list of one element: no i, reverse → same? Standard \"if last permutation return first\" — single element: sorted ascending = [x], reverse works fine.\n\nLet me write it.\n\n```python\ndef next_permutation(nums):\n    arr = list(nums)\n    n = len(arr)\n    i = n - 2\n    while i >= 0 and arr[i] >= arr[i+1]:\n        i -= 1\n    if i == -1:\n        return sorted(arr)\n    j = n - 1\n    while arr[j] <= arr[i]:\n        j -= 1\n    arr[i], arr[j] = arr[j], arr[i]\n    arr[i+1:] = arr[i+1:][::-1]\n    return arr\n```\n\nThis returns new list. Good. The prompt says \"Write next_permutation(nums: list[int]) -> list[int]\". Provide code block only presumably with brief text? Instructions say reply with a single python code block. So just the block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 121,
+      "gen_tokens": 599,
+      "prompt_tps": 403333.3,
+      "gen_tps": 26.0,
+      "wall_s": 23.1,
+      "code": "def next_permutation(nums: list[int]) -> list[int]:\n    arr = list(nums)\n    n = len(arr)\n    if n < 2:\n        return arr\n\n    # Find the largest i such that arr[i] < arr[i + 1]\n    i = n - 2\n    while i >= 0 and arr[i] >= arr[i + 1]:\n        i -= 1\n\n    # No such i: already the last permutation -> return first (sorted)\n    if i == -1:\n        return sorted(arr)\n\n    # Find the largest j > i such that arr[j] > arr[i]\n    j = n - 1\n    while arr[j] <= arr[i]:\n        j -= 1\n\n    arr[i], arr[j] = arr[j], arr[i]\n    arr[i + 1:] = arr[i + 1:][::-1]\n    return arr\n",
+      "error": null
+    }
+  ]
+}

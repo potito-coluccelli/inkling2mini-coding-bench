@@ -1,0 +1,20 @@
+{
+  "id": "group_anagrams",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups.setdefault(key, []).append(w)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda g: g[0])\n    return result\n```",
+      "reasoning": "We need to group anagrams. Constraints:\n\n- group words that are anagrams (case-sensitive, exact characters)\n- Each group must be sorted\n- List of groups sorted by each group's first element\n\nImplementation: key = sorted string of letters (or tuple of sorted chars). Group by key. Sort each group. Sort groups by first element.\n\nReturn list[list[str]].\n\nEdge cases: empty list returns [].\n\nCode:\n\n```python\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups.setdefault(key, []).append(w)\n    result = [sorted(v) for v in groups.values()]\n    result.sort(key=lambda g: g[0])\n    return result\n```\n\nThat's it. Need exactly one code block and no other text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 131,
+      "gen_tokens": 341,
+      "prompt_tps": 82.4,
+      "gen_tps": 28.5,
+      "wall_s": 13.7,
+      "code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups.setdefault(key, []).append(w)\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda g: g[0])\n    return result\n",
+      "error": null
+    }
+  ]
+}

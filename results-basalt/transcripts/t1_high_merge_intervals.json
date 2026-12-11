@@ -1,0 +1,20 @@
+{
+  "id": "merge_intervals",
+  "effort": "high",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted(intervals, key=lambda iv: (iv[0], iv[1]))\n    merged = []\n\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n```",
+      "reasoning": "We need answer with exactly one python code block no other text. Need provide complete solution. Need be careful: inclusive touching. Sorting by start, then end. Merge if next.start <= current.end (inclusive overlap or touch). Output sorted by start. Do not mutate input: create new list of lists, don't sort original in place (use sorted). Input list may contain lists; we shouldn't mutate the inner lists. Use [a,b] copies. Type hints with list[list[int]] fine. Should handle empty.\n\nNeed include only code block. Maybe include function only. No tests/explanations. Ensure standard library only.\n\nPotential nuance: intervals with start>end? Not specified; assume valid. Could normalize? Not required. We shouldn't mutate input; copying is fine. Maybe if invalid, sorting works. Keep simple.\n\nFinal answer exactly one ```python code block. No extra text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 147,
+      "gen_tokens": 359,
+      "prompt_tps": 88.6,
+      "gen_tps": 26.6,
+      "wall_s": 15.5,
+      "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted(intervals, key=lambda iv: (iv[0], iv[1]))\n    merged = []\n\n    for start, end in sorted_intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n",
+      "error": null
+    }
+  ]
+}

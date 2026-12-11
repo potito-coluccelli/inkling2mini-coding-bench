@@ -1,0 +1,20 @@
+{
+  "id": "merge_intervals",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    merged = []\n    for start, end in sorted((int(iv[0]), int(iv[1])) for iv in intervals):\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n```",
+      "reasoning": "We need answer with single python code block. Need design function. Requirements: merge inclusive intervals, touching merge. Sort by start, then end presumably. Do not mutate input. Implementation:\n\ndef merge_intervals(intervals):\n    if not intervals: return []\n    ivs = sorted((int(s), int(e)) for s,e in intervals) # careful: if intervals contain invalid? assume valid.\n    # Should we handle fully? Sorting by start then end.\n    merged = []\n    for s,e in ivs:\n        if merged and s <= merged[-1][1]:  # inclusive touch\n            if e > merged[-1][1]: merged[-1][1] = e\n        else:\n            merged.append([s,e])\n    return merged\n\nNote input \"interval [start,end]\" perhaps start<=end. Sorting tuples by start then end. Since touched merged via s <= last_end. Output sorted by start. Return list of lists.\n\nDo not mutate input: we don't mutate original intervals; sorting creates new list. Good.\n\nNeed exactly one code block no other text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 147,
+      "gen_tokens": 419,
+      "prompt_tps": 100.0,
+      "gen_tps": 23.3,
+      "wall_s": 19.5,
+      "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    merged = []\n    for start, end in sorted((int(iv[0]), int(iv[1])) for iv in intervals):\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n",
+      "error": null
+    }
+  ]
+}

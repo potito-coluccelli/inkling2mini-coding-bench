@@ -1,0 +1,20 @@
+{
+  "id": "lru_cache",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self._cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key, value) -> None:\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key)\n            return\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n```",
+      "reasoning": "We need answer with single python code block. Need implement LRUCache O(1) average. Use OrderedDict from collections, which is standard library and O(1). Need ensure code complete. Could provide class only. Need no tests/explanations. Final should contain only code block. Let's craft robust code.\n\nDetails: __init__ capacity int maybe validate capacity >=0? If capacity=0, get returns -1, put does nothing? LRUCache capacity likely positive. Could handle capacity <=0 by treating as empty. get: if key in self._data: move_to_end(key); return value else return -1. put: if key in self._data: update value; move_to_end. else: self._data[key] = value; if len(self._data) > capacity: popitem(last=False). But if capacity=0 and key new: inserting then popping works? len becomes 1 >0, popitem(last=False) removes the only item, returns None. Good. If capacity positive, after insert len = capacity+1 remove oldest. For existing key update and move_to_end. Alternatively implement custom doubly linked list for strict O(1) worst-case; OrderedDict is average? Actually OrderedDict operations are O(1) (dict lookup average + list move O(1)). That's fine.\n\nNeed maybe type hints: def get(self, key): return value or -1. Python type hint value maybe any. Use Map? Keep simple.\n\nNeed include import OrderedDict.\n\nFinal only code block.",
+      "finish_reason": "stop",
+      "prompt_tokens": 162,
+      "gen_tokens": 569,
+      "prompt_tps": 95.4,
+      "gen_tps": 23.0,
+      "wall_s": 26.5,
+      "code": "from collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self._cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key, value) -> None:\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key)\n            return\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n",
+      "error": null
+    }
+  ]
+}

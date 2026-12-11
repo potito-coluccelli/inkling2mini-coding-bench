@@ -1,0 +1,20 @@
+{
+  "id": "business_days",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nimport datetime\n\ndef business_days(start: datetime.date, end: datetime.date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    days = (end - start).days\n    if days <= 0:\n        return 0\n    weeks, remainder = divmod(days, 7)\n    count = weeks * 5\n    start_wd = start.weekday()\n    for i in range(remainder):\n        if (start_wd + i) % 7 < 5:\n            count += 1\n    return count\n```",
+      "reasoning": "We need answer with single python code block, complete solution, no explanations. Need write business_days(start, end) O(1). Let's think.\n\nBusiness days Mon-Fri in [start, end). Let days = (end - start).days. If days <= 0 return 0? But requirement: if end < start, return negative of business_days(end, start). If equal, zero days; negative of business_days(start, start) = 0 anyway. We can handle: if end < start: return -business_days(end, start). Then compute number of business days in interval of n days starting at start.\n\nMethod: full weeks = days // 7, remainder = days % 7. In each full week, exactly 5 weekdays. Remainder: count weekdays among first 'remainder' days starting at start. Day-of-week index: start.weekday() 0=Mon..6=Sun. For i in range(remainder): if (start.weekday()+i)%7 <5: count++. That's at most 6 iterations, O(1). Fine.\n\nBut careful: business_days(end, start) with end/start swapped: recursive call fine.\n\nAlternative formula via week counts. The remainder loop is 6 max, acceptable O(1). Ranges thousands of years fine.\n\nEdge: end == start returns 0 (days=0). Good.\n\nImport datetime.date. Code block only.\n\n```python\nimport datetime\n\ndef business_days(start, end):\n    if end < start:\n        return -business_days(end, start)\n    days = (end - start).days\n    if days <= 0:\n        return 0\n    weeks, rem = divmod(days, 7)\n    count = weeks * 5\n    start_wd = start.weekday()\n    for i in range(rem):\n        if (start_wd + i) % 7 < 5:\n            count += 1\n    return count\n```\n\nCould add type hints: def business_days(start: datetime.date, end: datetime.date) -> int. Use import datetime. Fine.\n\nNo tests/explanations.",
+      "finish_reason": "stop",
+      "prompt_tokens": 150,
+      "gen_tokens": 656,
+      "prompt_tps": 88.0,
+      "gen_tps": 28.6,
+      "wall_s": 24.8,
+      "code": "import datetime\n\ndef business_days(start: datetime.date, end: datetime.date) -> int:\n    if end < start:\n        return -business_days(end, start)\n    days = (end - start).days\n    if days <= 0:\n        return 0\n    weeks, remainder = divmod(days, 7)\n    count = weeks * 5\n    start_wd = start.weekday()\n    for i in range(remainder):\n        if (start_wd + i) % 7 < 5:\n            count += 1\n    return count\n",
+      "error": null
+    }
+  ]
+}

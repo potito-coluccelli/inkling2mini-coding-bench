@@ -1,0 +1,20 @@
+{
+  "id": "int_to_roman",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or isinstance(n, bool) or n < 1 or n > 3999:\n        raise ValueError(\"n must be an integer between 1 and 3999\")\n    table = [\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\"),\n    ]\n    result = []\n    for value, symbol in table:\n        while n >= value:\n            result.append(symbol)\n            n -= value\n    return \"\".join(result)\n```",
+      "reasoning": "We need answer with single python code block. Need think through solution. Need produce code only. Function int_to_roman(n): if not isinstance? likely handle ints; range 1..3999 else ValueError. Could check type? bool is int subclass; probably not needed. Use standard subtractive table: [1000 M,900 CM,500 D,400 CD,100 C,90 XC,50 L,40 XL,10 X,9 IX,5 V,4 IV,1 I]. Build result. Need ensure ValueError for outside range. Code block only. No explanations. Need final only code block. Ensure imports included? no imports required. Could include no imports. But system says imports included—fine.\n\nPotential edge: n non-int e.g. float? Should raise ValueError? Spec converting 1..3999; outside range raise ValueError. For non-integer maybe TypeError naturally if using <? float works. But bool subclass. Fine. Could explicitly reject bool? Not required. Keep simple.\n\nNeed output exactly one ```python code block and no other text.",
+      "finish_reason": "stop",
+      "prompt_tokens": 101,
+      "gen_tokens": 480,
+      "prompt_tps": 252500.0,
+      "gen_tps": 18.7,
+      "wall_s": 25.6,
+      "code": "def int_to_roman(n: int) -> str:\n    if not isinstance(n, int) or isinstance(n, bool) or n < 1 or n > 3999:\n        raise ValueError(\"n must be an integer between 1 and 3999\")\n    table = [\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\"),\n    ]\n    result = []\n    for value, symbol in table:\n        while n >= value:\n            result.append(symbol)\n            n -= value\n    return \"\".join(result)\n",
+      "error": null
+    }
+  ]
+}

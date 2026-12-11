@@ -6,7 +6,7 @@ This repository contains a small suite of programming tests for locally hosted L
 
 Every answer from the model is **executed and checked against automated tests the model never sees**. If it fails, the model gets the actual error (traceback, compiler output or test output) and a second attempt.
 
-The full story and my comments on the results are in the blog post; the technical write-up is in [REPORT.md](REPORT.md).
+The full story and my comments on the results are in the blog post; the technical write-up is in [REPORT.md](REPORT.md). I also ran the same benchmark on [Basalt](https://github.com/jesdga95/basalt), a newer engine for NVIDIA Blackwell GPUs: the comparison with llama.cpp is in [REPORT_INKLING_BASALT.md](REPORT_INKLING_BASALT.md).
 
 ## What it measures
 
@@ -113,6 +113,15 @@ LLM_BASE_URL=http://localhost:1234/v1 LLM_MODEL=model-name LLM_EFFORT=off RESULT
 
 With servers other than llama.cpp, tests 1–4 work exactly the same. The speed test, however, is only precise with llama.cpp: other servers don't report prompt-processing and generation times separately, so speed is estimated from the total response time.
 
+### With Basalt
+
+[Basalt](https://github.com/jesdga95/basalt) reads `chat_template_kwargs.reasoning_effort` and returns llama.cpp-style `timings`, so the harness works unchanged and the speed test is precise. Two things to know:
+
+- **Memory:** it keeps the experts that don't fit on the GPU in page-locked RAM. With 8 GB of VRAM, Inkling-2 Mini needs about 19–20 GB of free RAM; with less, the kernel's OOM killer stops it.
+- **Speed test:** Basalt ignores `cache_prompt: false`, so start the server with `--prompt-cache 0` before running `run_t5_perf.py`.
+
+The configuration I used, and how to match llama.cpp's behaviour (`answer-room 0`, `thinking-loop-tokens 0`), are in [REPORT_INKLING_BASALT.md](REPORT_INKLING_BASALT.md).
+
 ## 3. Read the results
 
 ```bash
@@ -136,6 +145,8 @@ The `results/` folder in this repository holds my results, useful as a point of 
 4. Polyglot [high]     5/8 first try, 7/8 after repair
 5. Speed               ~26 tok/s generation, ~165 tok/s prompt processing (RTX 5060 Laptop 8 GB)
 ```
+
+The same tests on Basalt are in `results-basalt/` (and `results-basalt-nospec/` for the speed test with drafting off): about 50 tok/s generation and about 1,550 tok/s prompt processing on the same laptop.
 
 If you run it, I'd love to hear how it goes on your hardware.
 
@@ -170,10 +181,13 @@ suites/
   t3_hidden_tests.py  test 3 hidden tests
   t3_reference.md     a test 3 reference solution
   t4_polyglot.py      test 4 problems, inputs and reference solutions
-results/              my results
+results/              my results (llama.cpp)
+results-basalt/       my results on Basalt
+results-basalt-nospec/   Basalt speed test with drafting off
 run_all.sh            the whole pipeline
 README.md / README_IT.md   this file (English / Italian)
 REPORT.md / REPORT_IT.md   technical write-up of my results (English / Italian)
+REPORT_INKLING_BASALT.md / REPORT_INKLING_BASALT_IT.md   Basalt vs llama.cpp (English / Italian)
 ```
 
 ## License

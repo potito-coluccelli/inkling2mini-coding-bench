@@ -1,0 +1,20 @@
+{
+  "id": "next_permutation",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef next_permutation(nums: list[int]) -> list[int]:\n    res = list(nums)\n    n = len(res)\n    if n < 2:\n        return res\n\n    i = n - 1\n    while i > 0 and res[i - 1] >= res[i]:\n        i -= 1\n\n    if i == 0:\n        res.sort()\n        return res\n\n    j = n - 1\n    while res[j] <= res[i - 1]:\n        j -= 1\n    res[i - 1], res[j] = res[j], res[i - 1]\n\n    res[i:] = res[i:][::-1]\n    return res\n```",
+      "reasoning": "We need answer user asks write function next_permutation returning new list. Need provide single python code block with complete solution imports included, no tests. Need think carefully about implementation.\n\nWe need produce code block only. Need include imports? Not necessary. Signature `def next_permutation(nums: list[int]) -> list[int]:`. Handle empty list: return [] (first permutation = sorted ascending = []). Duplicates: standard next permutation: find largest i such that nums[i-1] < nums[i]; if none, reverse whole list (ascending). Else find largest j > i such that nums[j] > nums[i-1]; swap; reverse suffix from i. Need ensure duplicates handled. Return new list.\n\nCommon pitfall: finding pivot for duplicates: i = len-1; while i > 0 and nums[i-1] >= nums[i]: i -= 1. Then if i == 0 -> sorted copy. Then j = len-1; while nums[j] <= nums[i-1]: j -= 1. swap nums[i-1], nums[j]. reverse suffix i:.\n\nNeed return list(new reversed etc). Could create `res = nums[:]`. Use in-place on res then return.\n\nNeed maybe mention empty. Code only. Must not include explanation. Ensure type hints list[int] requires py3.9+. Fine.\n\nFinal exactly one ```python code block. No text outside.",
+      "finish_reason": "stop",
+      "prompt_tokens": 123,
+      "gen_tokens": 527,
+      "prompt_tps": 307500.0,
+      "gen_tps": 23.7,
+      "wall_s": 22.4,
+      "code": "def next_permutation(nums: list[int]) -> list[int]:\n    res = list(nums)\n    n = len(res)\n    if n < 2:\n        return res\n\n    i = n - 1\n    while i > 0 and res[i - 1] >= res[i]:\n        i -= 1\n\n    if i == 0:\n        res.sort()\n        return res\n\n    j = n - 1\n    while res[j] <= res[i - 1]:\n        j -= 1\n    res[i - 1], res[j] = res[j], res[i - 1]\n\n    res[i:] = res[i:][::-1]\n    return res\n",
+      "error": null
+    }
+  ]
+}

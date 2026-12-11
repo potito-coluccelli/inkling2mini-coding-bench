@@ -1,0 +1,20 @@
+{
+  "id": "lru_cache",
+  "effort": "none",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        value = self.cache.pop(key)\n        self.cache[key] = value\n        return value\n\n    def put(self, key, value):\n        if self.capacity <= 0:\n            return\n        if key in self.cache:\n            self.cache.pop(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```",
+      "reasoning": "We need answer with code block only. Need implement LRUCache using OrderedDict. Capacity could be? Probably nonnegative. If capacity 0? get returns -1, put should do nothing? We can handle. Use OrderedDict: move_to_end on get/put existing, on put new insert and evict oldest. O(1) average. Return -1 if missing. Need code only. Ensure imports. Could type hints. Final exactly one python code block no explanations.",
+      "finish_reason": "stop",
+      "prompt_tokens": 160,
+      "gen_tokens": 306,
+      "prompt_tps": 93.4,
+      "gen_tps": 22.1,
+      "wall_s": 15.7,
+      "code": "from collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        value = self.cache.pop(key)\n        self.cache[key] = value\n        return value\n\n    def put(self, key, value):\n        if self.capacity <= 0:\n            return\n        if key in self.cache:\n            self.cache.pop(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n",
+      "error": null
+    }
+  ]
+}

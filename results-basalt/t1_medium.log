@@ -1,0 +1,52 @@
+[medium] merge_intervals      pass1=True  pass2=True  tokens=369 wall=17s
+[medium] int_to_roman         pass1=True  pass2=True  tokens=598 wall=24s
+[medium] word_wrap            pass1=True  pass2=True  tokens=362 wall=16s
+[medium] parse_duration       pass1=True  pass2=True  tokens=924 wall=39s
+[medium] lru_cache            pass1=True  pass2=True  tokens=569 wall=26s
+[medium] eval_rpn             pass1=True  pass2=True  tokens=978 wall=41s
+[medium] topo_sort            pass1=True  pass2=True  tokens=1024 wall=39s
+[medium] longest_palindrome   pass1=True  pass2=True  tokens=2052 wall=88s
+[medium] flatten_dict         pass1=False pass2=True  tokens=1516 wall=62s
+[medium] edit_distance        pass1=True  pass2=True  tokens=753 wall=29s
+[medium] calc                 pass1=True  pass2=True  tokens=2951 wall=104s
+[medium] next_permutation     pass1=True  pass2=True  tokens=527 wall=22s
+[medium] count_islands        pass1=True  pass2=True  tokens=930 wall=34s
+[medium] rle                  pass1=True  pass2=True  tokens=2069 wall=90s
+[medium] semver_compare       pass1=True  pass2=True  tokens=1421 wall=56s
+[medium] business_days        pass1=True  pass2=True  tokens=656 wall=25s
+[medium] min_coins            pass1=True  pass2=True  tokens=461 wall=19s
+[medium] group_anagrams       pass1=True  pass2=True  tokens=718 wall=34s
+[medium] csv_line             pass1=True  pass2=True  tokens=5994 wall=210s
+[medium] spiral               pass1=True  pass2=True  tokens=2850 wall=97s
+{
+ "effort": "medium",
+ "n": 20,
+ "pass1": 19,
+ "pass2": 20,
+ "gen_tokens": 27722,
+ "first_attempt_tokens": [
+  598,
+  369,
+  924,
+  362,
+  569,
+  978,
+  2052,
+  1024,
+  1022,
+  2951,
+  753,
+  2069,
+  527,
+  930,
+  1421,
+  5994,
+  656,
+  461,
+  718,
+  2850
+ ],
+ "truncated": 0,
+ "wall_s": 547,
+ "jobs": 2
+}

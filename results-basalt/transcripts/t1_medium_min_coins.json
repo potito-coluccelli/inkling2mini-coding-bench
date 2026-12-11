@@ -1,0 +1,20 @@
+{
+  "id": "min_coins",
+  "effort": "medium",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    dp = [-1] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        best = -1\n        for c in coins:\n            if 0 < c <= i and dp[i - c] != -1:\n                cand = dp[i - c] + 1\n                if best == -1 or cand < best:\n                    best = cand\n        dp[i] = best\n    return dp[amount]\n```",
+      "reasoning": "We need answer with single python code block, complete solution. Need write function min_coins. Standard DP. Need consider constraints unknown; coins list positive. Use DP with -1 unreachable. amount could be large; maybe need efficiency? Standard DP O(amount*n) fine. Could include memoization? Just DP.\n\nEdge cases: amount=0 return 0. coins empty -> -1 (unless amount 0). coins may contain non-positive? Problem says positive denominations; ignore or filter? Just use as given. Duplicates fine.\n\nImplementation:\n\ndef min_coins(coins, amount):\n    if amount < 0: return -1 maybe\n    if amount == 0: return 0\n    dp = [-1]*(amount+1)\n    dp[0] = 0\n    for i in range(1, amount+1):\n        best = -1\n        for c in coins:\n            if c <= i and dp[i-c] != -1:\n                cand = dp[i-c] + 1\n                if best == -1 or cand < best: best = cand\n        dp[i] = best\n    return dp[amount]\n\nReturn dp[amount]. That's it.\n\nNeed code block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 121,
+      "gen_tokens": 461,
+      "prompt_tps": 302500.0,
+      "gen_tps": 24.9,
+      "wall_s": 18.6,
+      "code": "def min_coins(coins: list[int], amount: int) -> int:\n    if amount < 0:\n        return -1\n    dp = [-1] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        best = -1\n        for c in coins:\n            if 0 < c <= i and dp[i - c] != -1:\n                cand = dp[i - c] + 1\n                if best == -1 or cand < best:\n                    best = cand\n        dp[i] = best\n    return dp[amount]\n",
+      "error": null
+    }
+  ]
+}

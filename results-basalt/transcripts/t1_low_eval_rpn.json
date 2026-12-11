@@ -1,0 +1,20 @@
+{
+  "id": "eval_rpn",
+  "effort": "low",
+  "pass1": true,
+  "pass2": true,
+  "attempts": [
+    {
+      "content": "```python\ndef eval_rpn(tokens: list[str]) -> int:\n    stack: list[int] = []\n    ops = {\"+\", \"-\", \"*\", \"/\"}\n\n    for tok in tokens:\n        if tok in ops:\n            if len(stack) < 2:\n                raise ValueError(\"not enough operands\")\n            b = stack.pop()\n            a = stack.pop()\n            if tok == \"+\":\n                stack.append(a + b)\n            elif tok == \"-\":\n                stack.append(a - b)\n            elif tok == \"*\":\n                stack.append(a * b)\n            else:  # \"/\"\n                if b == 0:\n                    raise ValueError(\"division by zero\")\n                q = abs(a) // abs(b)\n                if (a < 0) != (b < 0):\n                    q = -q\n                stack.append(q)\n        else:\n            try:\n                stack.append(int(tok))\n            except ValueError:\n                raise ValueError(f\"unknown token: {tok!r}\")\n\n    if len(stack) != 1:\n        raise ValueError(\"malformed expression\")\n    return stack[0]\n```",
+      "reasoning": "We need answer with single python code block. Need implement. Let's reason: tokens list[str]. Stack ints. For each token: if token in ops: pop b, pop a (check enough), apply, division trunc toward zero: int(a/b) problematic floats; use a//b if signs same or sign aligns else (a//b)+? Better: q = abs(a)//abs(b); apply sign. Also division by zero: malformed? Raise ValueError likely. Unknown token: try int(token), on ValueError raise ValueError(\"unknown token\") though int('-3') works. If token equals operator but not in set, unknown. Leftover operands: if len(stack)!=1 raise ValueError. Not enough operands: if stack has fewer than 2 before op raise ValueError.\n\nDivision trunc toward zero:\ndef div(a,b):\n    if b==0: raise ValueError(\"division by zero\")\n    q=abs(a)//abs(b)\n    if (a<0) != (b<0): q=-q\n    return q\n\nNote abs(-0) fine.\n\nCode block only.",
+      "finish_reason": "stop",
+      "prompt_tokens": 150,
+      "gen_tokens": 622,
+      "prompt_tps": 91.1,
+      "gen_tps": 28.3,
+      "wall_s": 23.9,
+      "code": "def eval_rpn(tokens: list[str]) -> int:\n    stack: list[int] = []\n    ops = {\"+\", \"-\", \"*\", \"/\"}\n\n    for tok in tokens:\n        if tok in ops:\n            if len(stack) < 2:\n                raise ValueError(\"not enough operands\")\n            b = stack.pop()\n            a = stack.pop()\n            if tok == \"+\":\n                stack.append(a + b)\n            elif tok == \"-\":\n                stack.append(a - b)\n            elif tok == \"*\":\n                stack.append(a * b)\n            else:  # \"/\"\n                if b == 0:\n                    raise ValueError(\"division by zero\")\n                q = abs(a) // abs(b)\n                if (a < 0) != (b < 0):\n                    q = -q\n                stack.append(q)\n        else:\n            try:\n                stack.append(int(tok))\n            except ValueError:\n                raise ValueError(f\"unknown token: {tok!r}\")\n\n    if len(stack) != 1:\n        raise ValueError(\"malformed expression\")\n    return stack[0]\n",
+      "error": null
+    }
+  ]
+}
