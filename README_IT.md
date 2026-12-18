@@ -148,6 +148,8 @@ La cartella `results/` di questo repository contiene i miei risultati, utili com
 
 Gli stessi test su Basalt sono in `results-basalt/` (e in `results-basalt-nospec/` il test di velocità con il drafting spento): circa 50 tok/s in generazione e circa 1.550 tok/s in lettura del prompt, sullo stesso portatile.
 
+In `results-basalt-answerroom/` il test 4 è ripetuto due volte con `answer-room` di Basalt al valore di default (nella prova principale era spento, per allinearlo a llama.cpp): le risposte in Bash non vengono più troncate. I dettagli sono nel suo `NOTES.md`, la configurazione in `basalt_config_answerroom.json`.
+
 Se lo rifai, mi farebbe piacere sapere come va sul tuo hardware.
 
 ## Come sono fatti i test
@@ -185,6 +187,7 @@ suites/
 results/              i miei risultati (llama.cpp)
 results-basalt/       i miei risultati su Basalt
 results-basalt-nospec/   test di velocità su Basalt con il drafting spento
+results-basalt-answerroom/   test 4 su Basalt con answer-room al valore di default (2 run)
 run_all.sh            l'intera pipeline
 README.md / README_IT.md   questo file (inglese / italiano)
 REPORT.md / REPORT_IT.md   il resoconto tecnico dei miei risultati (inglese / italiano)

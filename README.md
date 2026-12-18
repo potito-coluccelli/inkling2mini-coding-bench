@@ -148,6 +148,8 @@ The `results/` folder in this repository holds my results, useful as a point of 
 
 The same tests on Basalt are in `results-basalt/` (and `results-basalt-nospec/` for the speed test with drafting off): about 50 tok/s generation and about 1,550 tok/s prompt processing on the same laptop.
 
+In `results-basalt-answerroom/` test 4 is repeated twice with Basalt's `answer-room` at its default (the main run had it off, to match llama.cpp): the Bash answers are no longer cut off. Details in its `NOTES.md`, configuration in `basalt_config_answerroom.json`.
+
 If you run it, I'd love to hear how it goes on your hardware.
 
 ## How the tests are built
@@ -185,6 +187,7 @@ suites/
 results/              my results (llama.cpp)
 results-basalt/       my results on Basalt
 results-basalt-nospec/   Basalt speed test with drafting off
+results-basalt-answerroom/   test 4 on Basalt with answer-room at its default (2 runs)
 run_all.sh            the whole pipeline
 README.md / README_IT.md   this file (English / Italian)
 REPORT.md / REPORT_IT.md   technical write-up of my results (English / Italian)

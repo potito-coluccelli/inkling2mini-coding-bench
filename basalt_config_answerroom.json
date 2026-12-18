@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "Inkling-2-Mini-NVFP4-MX8.basalt",
+      "max-context": 32768,
+      "kv": "int8",
+      "max-running": 4,
+      "temperature": 1.0,
+      "top-p": 1.0,
+      "top-k": 0,
+      "min-p": 0.0,
+      "thinking-loop-tokens": 0
+    }
+  ],
+  "server": { "host": "127.0.0.1", "port": 8080 }
+}

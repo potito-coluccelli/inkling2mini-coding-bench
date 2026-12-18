@@ -1,0 +1,63 @@
+leaderboard  javascript first=9/9 final=9/9 tokens=4016
+leaderboard  python     first=9/9 final=9/9 tokens=4048
+leaderboard  rust       first=9/9 final=9/9 tokens=3179
+brackets     python     first=8/8 final=8/8 tokens=2645
+brackets     javascript first=8/8 final=8/8 tokens=3518
+brackets     rust       first=8/8 final=8/8 tokens=1361
+brackets     bash       first=8/8 final=8/8 tokens=4512
+leaderboard  bash       first=2/9 final=9/9 tokens=21818
+{
+ "effort": "high",
+ "wall_s": 915,
+ "gen_tokens": 45097,
+ "results": {
+  "leaderboard/python": {
+   "first": "9/9",
+   "final": "9/9",
+   "first_full": true,
+   "final_full": true
+  },
+  "leaderboard/javascript": {
+   "first": "9/9",
+   "final": "9/9",
+   "first_full": true,
+   "final_full": true
+  },
+  "leaderboard/rust": {
+   "first": "9/9",
+   "final": "9/9",
+   "first_full": true,
+   "final_full": true
+  },
+  "leaderboard/bash": {
+   "first": "2/9",
+   "final": "9/9",
+   "first_full": false,
+   "final_full": true
+  },
+  "brackets/python": {
+   "first": "8/8",
+   "final": "8/8",
+   "first_full": true,
+   "final_full": true
+  },
+  "brackets/javascript": {
+   "first": "8/8",
+   "final": "8/8",
+   "first_full": true,
+   "final_full": true
+  },
+  "brackets/rust": {
+   "first": "8/8",
+   "final": "8/8",
+   "first_full": true,
+   "final_full": true
+  },
+  "brackets/bash": {
+   "first": "8/8",
+   "final": "8/8",
+   "first_full": true,
+   "final_full": true
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "effort": "high",
+  "wall_s": 1042,
+  "gen_tokens": 49970,
+  "results": {
+    "leaderboard/python": {
+      "first": "9/9",
+      "final": "9/9",
+      "first_full": true,
+      "final_full": true
+    },
+    "leaderboard/javascript": {
+      "first": "9/9",
+      "final": "9/9",
+      "first_full": true,
+      "final_full": true
+    },
+    "leaderboard/rust": {
+      "first": "9/9",
+      "final": "9/9",
+      "first_full": true,
+      "final_full": true
+    },
+    "leaderboard/bash": {
+      "first": "4/9",
+      "final": "8/9",
+      "first_full": false,
+      "final_full": false
+    },
+    "brackets/python": {
+      "first": "8/8",
+      "final": "8/8",
+      "first_full": true,
+      "final_full": true
+    },
+    "brackets/javascript": {
+      "first": "8/8",
+      "final": "8/8",
+      "first_full": true,
+      "final_full": true
+    },
+    "brackets/rust": {
+      "first": "8/8",
+      "final": "8/8",
+      "first_full": true,
+      "final_full": true
+    },
+    "brackets/bash": {
+      "first": "8/8",
+      "final": "8/8",
+      "first_full": true,
+      "final_full": true
+    }
+  }
+}
